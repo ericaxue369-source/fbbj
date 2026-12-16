@@ -25850,7 +25850,7 @@ html[data-owo-resolved-theme] .owo-official-card.owo-official-covered{border:1px
 .v29-avatar-identity{display:flex;align-items:center;gap:6px;flex:1;min-width:0;margin-left:2px}.v29-avatar-photo{width:30px;height:30px;object-fit:cover;border-radius:50%;flex:none}.v29-avatar-copy{min-width:0;flex:1}.v29-avatar-name{display:block;font-size:15px;font-weight:600;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.v29-avatar-status{display:flex;align-items:center;gap:4px;min-width:0;line-height:15px}.v29-avatar-status>span:last-child{font-size:11px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.v29-avatar-status input{width:100%!important;min-width:0}.owo-avatar-header-actions{gap:0!important;margin-left:2px!important;margin-right:-8px!important;flex:none}.owo-avatar-header-actions .owo-avatar-brain-button,.owo-avatar-header-actions .owo-points-coin-entry{width:44px!important;height:44px!important}.owo-avatar-header-actions svg{width:20px!important;height:20px!important}.owo-avatar-brain-header{display:flex!important;justify-content:flex-start!important;gap:4px!important}.owo-avatar-brain-header .v29-brain-title{position:static!important;transform:none!important;font-size:16px;font-weight:600;color:var(--owo-color-text-primary);text-align:left!important}
 .v29-explore-plus{width:40px!important;height:40px!important;display:grid!important;place-items:center!important;padding:0!important;box-shadow:none!important;background:#9F97EB!important}.v29-explore-plus svg{display:block;flex:none}
 .v18-body .v18-gallery.v29-single{margin-bottom:16px!important}.v18-body .v18-gallery.v29-multi{margin-bottom:12px!important}.v18-body .v29-multi>div:first-child>div:last-child:not(:first-child){height:13px!important;margin-top:8px!important;background:transparent!important}.v18-body .v28-image-head h2{margin-top:0!important}
-</style></head>
+</style><style id="owo-v31">.v31-filter-arrow{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;width:14px;height:14px;margin-left:4px;transition:transform 180ms ease;position:relative;top:-1px}.v31-feed-cover{position:relative;overflow:hidden;border-radius:8px}.v31-cover-label{position:absolute;top:8px;right:8px;max-width:calc(100% - 16px);height:22px;display:flex;align-items:center;padding:0 5px;border-radius:6px;background:color-mix(in srgb,currentColor 9%,transparent);box-sizing:border-box}.v31-feed-cover[data-photo=true] .v31-cover-label{background:rgba(0,0,0,.62);color:white}.v31-cover-label .v23-meta{margin:0!important;color:inherit!important;min-width:0;font-size:10px!important;white-space:nowrap;gap:3px}.v31-cover-label .v23-meta>span:first-of-type{overflow:hidden;text-overflow:ellipsis;min-width:0}.v31-cover-label .v23-meta>span:last-child{flex-shrink:0}.v31-cover-label .v23-meta svg{flex-shrink:0;width:12px;height:12px}.v31-feed-cover .v24-text-cover{padding-top:34px!important}.v31-comment-draft{display:flex;align-items:center;flex:0 0 100%;width:100%;padding:8px 0;box-sizing:border-box;background:var(--owo-color-card);position:relative;z-index:3}.v31-draft-thumb{position:relative;width:76px;height:76px;flex:none}.v31-draft-thumb>img{width:100%;height:100%;object-fit:cover;border-radius:8px;display:block}.v31-draft-thumb>button{position:absolute;top:-6px;right:-6px;width:32px;height:32px;display:grid;place-items:center;border:0;background:transparent;padding:0;cursor:pointer;z-index:4}.v31-draft-thumb>button>span{width:18px;height:18px;border-radius:50%;background:#333;color:#fff;display:grid;place-items:center}.v31-comment-draft:has(+*){margin-bottom:2px}</style><style>.owo-note-detail-actions:has(.v31-comment-draft),.owo-profile-note-actions:has(.v31-comment-draft){flex-wrap:wrap!important;height:auto!important;overflow:visible!important}.owo-archive-note-image-preview:has(.v31-comment-draft){position:relative!important;bottom:auto!important;left:auto!important;width:100%!important}.v31-cover-label .v23-meta{display:flex!important;overflow:hidden}.v31-cover-label .v23-meta>span:only-of-type{flex-shrink:1}</style><meta name="owo-prototype-version" content="V32"><meta name="owo-prototype-change" content="Gallery bookshelf, generated demand covers, comment dark theme, 20-character demand title"></head>
 <body>
   <div id="root"></div>
   <div id="boot-status">正在打开原型...</div>
@@ -64013,8 +64013,8 @@ function WhiteBoxCard({
   const avatarBorder = isOpen ? "1px solid rgba(255,255,255,.7)" : `1px solid ${T.border}`;
   const badgeBg = T.purple;
   const count = (() => {
-    const n = post.likes + (liked ? 1 : 0);
-    return n > 999 ? `${(n / 1000).toFixed(1)}k` : n;
+    const n = Number(post.likes || 0) + (liked ? 1 : 0);
+    return n > 999 ? `${(n / 1000).toFixed(1)}k` : n > 0 ? n : null;
   })();
   const title = String(post.title || post.content?.split("\n").find(Boolean) || (post.isAI ? "来自知识库的一则新笔记" : "")).trim();
   const summary = String(post.summary || post.content || "").replace(/\*\*/g, "").trim();
@@ -64266,8 +64266,8 @@ function BlackBoxCard({
   const fg = isOpen ? pattern?.text || "#FFFFFF" : T.text1;
   const muted = isOpen ? fg === "#FFFFFF" ? "rgba(255,255,255,.78)" : "rgba(53,47,49,.62)" : "#8B8992";
   const count = (() => {
-    const n = post.likes + (liked ? 1 : 0);
-    return n > 999 ? `${(n / 1000).toFixed(1)}k` : n;
+    const n = Number(post.likes || 0) + (liked ? 1 : 0);
+    return n > 999 ? `${(n / 1000).toFixed(1)}k` : n > 0 ? n : null;
   })();
   return React.createElement("div", {
     className: "owo-rise",
@@ -67344,6 +67344,7 @@ function OwoCommentAvatar({ row, selfName, size }) {
   const identity = owoCommentIdentity(row, selfName);
   return React.createElement("img", { src: avUrl(identity.seed, identity.bg), alt: "", style: { width: size, height: size, borderRadius: "50%", objectFit: "cover", display: "block", flexShrink: 0 } });
 }
+function V31CommentDraft({src,onRemove}){return React.createElement('div',{className:'v31-comment-draft'},React.createElement('div',{className:'v31-draft-thumb'},React.createElement('img',{src,alt:'待发送图片'}),React.createElement('button',{type:'button','aria-label':'移除评论图片',onPointerDown:e=>{e.preventDefault();e.stopPropagation()},onClick:e=>{e.preventDefault();e.stopPropagation();onRemove()}},React.createElement('span',null,React.createElement(PhosphorIcon,{name:'x',size:12})))));}
 function CommentImage({ src }) {
   const [open,setOpen]=useState(false),[index,setIndex]=useState(0); return src && React.createElement(React.Fragment,null,React.createElement("button",{className:"v25-comment-thumb",onClick:()=>setOpen(true),"aria-label":"查看评论图片"},React.createElement("img",{src,alt:"评论图片"})),open&&React.createElement(V21Viewer,{images:[src],index,setIndex,onClose:()=>setOpen(false)}));
 }
@@ -67498,7 +67499,7 @@ function VideoCommentDrawer({ post, comments = [], replyMap = {}, demoRows = VID
       React.createElement("div", { className: compactComposer ? "owo-blackbox-comment-compose" : "owo-video-comment-compose", style: { position: "absolute", left: 0, right: 0, bottom: 0, background: T.bgCard, padding: "8px 12px max(12px, var(--owo-nav-safe-bottom, 12px))" } },
         mentions.picker,
         React.createElement("input", { ref: imageInputRef, type: "file", accept: "image/jpeg,image/png,image/webp,image/gif", style: { display: "none" }, onChange: event => { readCommentImage(event.target.files?.[0], setImage, setImageError); event.target.value = ""; } }),
-        image && React.createElement("div", { style: { display: "flex", alignItems: "flex-start", paddingBottom: 6 } }, React.createElement(CommentImage, { src: image }), React.createElement("button", { type: "button", onClick: () => setImage(""), "aria-label": "移除评论图片", style: { border: 0, background: "transparent", color: T.text2, fontSize: 20, cursor: "pointer" } }, "×")),
+        image && React.createElement("div", { style: { display: "flex", alignItems: "flex-start", paddingBottom: 6 } }, React.createElement(V31CommentDraft,{src:image,onRemove:()=>{setImage("");setImageError("");}})),
         imageError && React.createElement("span", { role: "alert", style: { color: "#d56b75", fontSize: 11 } }, imageError),
         replyTarget && React.createElement("div", { style: { padding: "0 6px 5px 0", display: "flex", alignItems: "center", justifyContent: "space-between", color: T.purple, fontSize: 12 } }, React.createElement("span", null, "回复 @" + replyTarget.user), React.createElement("button", { onClick: () => setReplyTarget(null), style: { border: "none", background: "transparent", color: T.text3, fontSize: 12 } }, "取消")),
         React.createElement("div", { className: "owo-note-social-row", style: { display: "flex", alignItems: "center", gap: 4 } },
@@ -67754,7 +67755,7 @@ function AiExperienceArchive({ post, mentionContacts = {}, onClose }) {
     h("div", { style: { margin: "0 18px", padding: 18, borderRadius: 16, background: archiveDark ? "#24252C" : "#FFFFFF", color: theme.ink, border: "1px solid " + theme.line } },
       h("div", { style: { fontSize: 13, fontWeight: 850 } }, "经验评论 · " + ((post.comments || 0) + comments.length)),
       h("input", { ref: archiveImageRef, type: "file", accept: "image/jpeg,image/png,image/webp,image/gif", style: { display: "none" }, onChange: event => { readCommentImage(event.target.files?.[0], setArchiveImage, setArchiveImageError); event.target.value = ""; } }),
-      archiveImage && h("div", { style: { display: "flex", alignItems: "flex-start", gap: 8, marginTop: 10 } }, h(CommentImage, { src: archiveImage }), h("button", { type: "button", onClick: () => setArchiveImage(""), "aria-label": "移除评论图片", style: { border: 0, background: "transparent", color: theme.ink, fontSize: 20 } }, "×")),
+      archiveImage && h("div", { style: { display: "flex", alignItems: "flex-start", gap: 8, marginTop: 10 } }, React.createElement(V31CommentDraft,{src:archiveImage,onRemove:()=>{setArchiveImage("");setArchiveImageError("");}})),
       archiveImageError && h("div", { role: "alert", style: { marginTop: 8, color: "#d56b75", fontSize: 11 } }, archiveImageError),
       h("div", { style: { display: "flex", gap: 8, marginTop: 12, position: "relative" } },
         archiveMentions.picker,
@@ -70957,7 +70958,7 @@ function HomeScreen({
         boxShadow: "none",
         padding: "8px 12px max(12px, var(--owo-nav-safe-bottom, 12px))"
       }
-    }, React.createElement("input", { ref: commentImageInputRef, type: "file", accept: "image/jpeg,image/png,image/webp,image/gif", style: { display: "none" }, onChange: event => { readCommentImage(event.target.files?.[0], src => { setCommentImage(src); setComposing(true); }, setCommentImageError); event.target.value = ""; } }), composing && commentImage && React.createElement("div", { style: { position: "absolute", bottom: "calc(100% + 8px)", left: 0, padding: 9, borderRadius: 14, background: T.bgCard, boxShadow: T.shadowCard } }, React.createElement(CommentImage, { src: commentImage }), React.createElement("button", { type: "button", onClick: () => setCommentImage(""), "aria-label": "移除评论图片", style: { position: "absolute", right: 4, top: 4, border: 0, borderRadius: "50%", background: T.bgSoft, color: INK, cursor: "pointer" } }, "×")), composing && commentImageError && React.createElement("span", { role: "alert", style: { position: "absolute", bottom: "calc(100% + 8px)", left: 4, padding: 7, background: T.bgCard, color: "#d56b75", fontSize: 11 } }, commentImageError), review?.is("评论发送失败") && React.createElement("div", { className: "owo-feedback-comment" }, React.createElement(OwoStatusFeedback, { text: "评论未发出，内容已保留", action: "重试", busy: review.phase === "pending", compact: true, error: true, onAction: () => submitComment(activePost.id) })), replyTarget && composing && React.createElement("div", {
+    }, React.createElement("input", { ref: commentImageInputRef, type: "file", accept: "image/jpeg,image/png,image/webp,image/gif", style: { display: "none" }, onChange: event => { readCommentImage(event.target.files?.[0], src => { setCommentImage(src); setComposing(true); }, setCommentImageError); event.target.value = ""; } }), commentImage && React.createElement(V31CommentDraft,{src:commentImage,onRemove:()=>{setCommentImage("");setCommentImageError("");}}), composing && commentImageError && React.createElement("span", { role: "alert", style: { position: "absolute", bottom: "calc(100% + 8px)", left: 4, padding: 7, background: T.bgCard, color: "#d56b75", fontSize: 11 } }, commentImageError), review?.is("评论发送失败") && React.createElement("div", { className: "owo-feedback-comment" }, React.createElement(OwoStatusFeedback, { text: "评论未发出，内容已保留", action: "重试", busy: review.phase === "pending", compact: true, error: true, onAction: () => submitComment(activePost.id) })), replyTarget && composing && React.createElement("div", {
       style: {
         fontSize: 12,
         color:T.purple,
@@ -70982,7 +70983,7 @@ function HomeScreen({
       onChange: commentMentions.update,
       onClick: commentMentions.update,
       onKeyDown: e => { if (!commentMentions.keyDown(e) && e.key === "Enter" && !e.nativeEvent?.isComposing) { e.preventDefault(); submitComment(postId); } },
-      onBlur: () => { if (!review?.is("评论发送失败")) setComposing(false); },
+      onBlur: () => { if (!commentImage && !inputVal.trim() && !review?.is("评论发送失败")) setComposing(false); },
       placeholder: "\u8BF4\u70B9\u4EC0\u4E48\u2026",
       style: {
         flex: 1,
@@ -71053,7 +71054,7 @@ function HomeScreen({
         fontWeight: 400,
         minWidth: 0
       }
-    }, commentCount)), React.createElement("button", {
+    }, commentCount>0?commentCount:null)), React.createElement("button", {
       onClick: () => toggleSave(postId, Math.floor(activePost.likes * 0.4)),
       "aria-label": saved ? "取消收藏" : "收藏",
       "aria-pressed": saved,
@@ -71078,7 +71079,7 @@ function HomeScreen({
         fontWeight: 400,
         minWidth: 0
       }
-    }, fmt(saveCount))), React.createElement("button", {
+    }, saveCount>0?fmt(saveCount):null)), React.createElement("button", {
       className: "owo-note-twin-action",
       onClick: () => {
         setComposing(false);
@@ -76883,8 +76884,8 @@ function ExploreScreen({
       display: "flex",
       gap: 24,
       alignItems: "baseline",
-      padding: "0 16px 12px",
-      borderBottom: `1px solid ${T.hairline}`,
+      padding: "0 16px 4px",
+      borderBottom: "none",
       overflowX: "auto",
       scrollbarWidth: "none",
       msOverflowStyle: "none"
@@ -76939,13 +76940,13 @@ function ExploreScreen({
         lineHeight: 1.1,
         transition: "color .25s ease, font-size .25s cubic-bezier(.22,1,.36,1), font-weight .25s"
       }
-    }, t.label, t.id === "ceo" ? React.createElement("span", {style:{fontSize:12,marginLeft:4,display:"inline-block",transform:demandFiltersVisible?"rotate(180deg)":"none"},onClick:e=>{e.stopPropagation();setTab("ceo");setDemandFiltersVisible(v=>!v);}}, "⌄") : null);
+    }, t.label, t.id === "ceo" ? React.createElement("span", {className:"v31-filter-arrow",style:{transform:demandFiltersVisible?"rotate(180deg)":"none"},onClick:e=>{e.stopPropagation();setTab("ceo");setDemandFiltersVisible(v=>!v);}}, React.createElement("svg",{width:14,height:14,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:1.8,strokeLinecap:"round",strokeLinejoin:"round"},React.createElement("path",{d:"M6 9l6 6 6-6"}))) : null);
   })))), React.createElement("div", {
     style: {
       position: "relative",
       flex: 1,
       overflowY: "auto",
-      padding: "16px 16px 110px",
+      padding: "4px 16px 110px",
       zIndex: 5,
       background: T.bg
     }
@@ -77137,7 +77138,7 @@ function InterviewRulesModal({
     }
   }, "\u53D6\u6D88")));
 }
-function ShareModal({
+function LegacyShareModal({
   user,
   onClose
 }) {
@@ -77296,6 +77297,7 @@ function ShareModal({
     }
   }, "\u53D6\u6D88")));
 }
+function ShareModal({user,onClose}){const h=React.createElement,[mode,setMode]=useState('');const post={id:'profile:'+user.seed,contentType:'profile',title:user.name,authorName:user.name,authorSeed:user.seed,authorBg:user.bg,content:user.bio||'',profileUser:user};if(mode==='私信好友')return h(OwoPostShareFriendPicker,{post,contacts:window.__owoV26ShareContacts||{},onClose:()=>setMode(''),onSend:async(p,f)=>{await owoSendPostShares(p,f);onClose();return true}});return h('div',{className:'v21-share',onClick:onClose},h('div',{style:{background:T.bgCard,color:T.text1},onClick:e=>e.stopPropagation()},h('strong',null,mode||'分享至'),!mode?h('div',{className:'v22-share-options'},[['私信好友','chat-circle'],['微信好友','wechat-logo']].map(([label,icon])=>h('button',{key:label,onClick:()=>setMode(label)},h('i',null,h(PhosphorIcon,{name:icon,size:25,color:label==='微信好友'?'#07C160':T.purple})),label))):h('p',null,mode==='微信好友'?'微信名片分享预览（本地模拟）':'已完成模拟分享'),mode==='微信好友'&&h('button',{className:'v25-share-primary',onClick:()=>setMode('微信分享完成')},'模拟发送'),h('button',{className:'v25-share-cancel',onClick:mode?()=>setMode(''):onClose},mode?'返回':'取消')));}
 function DemandTypeIcon({
   type,
   color,
@@ -77447,7 +77449,7 @@ function JobDetailScreen({
       padding: "12px 18px 32px"
     }
   }, React.createElement(PurpleBtn, {
-    onClick: register,
+    onClick: register, disabled: !optimisticRegistered && (deadlineClosed || job.paused),
     style: optimisticRegistered ? {
       flex: 3, width: "auto",
       background: T._theme === "dark" ? "rgba(159,151,235,.16)" : "rgba(159,151,235,.12)",
@@ -78514,7 +78516,7 @@ function owoSharedPostType(record, post = record?.sourcePost) {
   return contentType ? contentType === "video" : !!(post?.videos?.length || record?.videos?.length);
 }
 function owoSharedPostLabel(record, post = record?.sourcePost) {
-  return (post?.contentType || record?.contentType) === "demand" ? "需求" : owoSharedPostType(record, post) ? "视频" : "笔记";
+  return (post?.contentType || record?.contentType) === "profile" ? "名片" : (post?.contentType || record?.contentType) === "demand" ? "需求" : owoSharedPostType(record, post) ? "视频" : "笔记";
 }
 function owoSharedPostSummary(record) {
   const post = record?.sourcePost || (!record?.contentType ? owoResolveSharedPost(record) : null);
@@ -78717,7 +78719,7 @@ function SharedNoteFeedCard({ sharedNote, userPosts, onOpen }) {
     onClick: open,
     onKeyDown: event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(); } },
     style: { width: post.contentType === "demand" ? "min(248px,100%)" : "min(190px,100%)", minWidth: 0, cursor: ready && onOpen ? "pointer" : "default" }
-  }, React.createElement("div", { inert: "", "aria-hidden": true, style: { pointerEvents: "none" } }, post.contentType === "demand" ? React.createElement("div",{className:"v25-share-card"},React.createElement("div",null,React.createElement("strong",null,post.title),React.createElement(V23Meta,{job:post}),React.createElement("small",null,"鸥我 · 正在找人")),React.createElement("div",{className:"v23-cover"},React.createElement(V19Cover,{job:post}))) : React.createElement(WhiteBoxCard, {
+  }, React.createElement("div", { inert: "", "aria-hidden": true, style: { pointerEvents: "none" } }, post.contentType === "profile" ? React.createElement("div",{className:"v33-profile-share-card"},React.createElement(CeoAvPlain,{seed:post.authorSeed,bg:post.authorBg,size:40}),React.createElement("div",null,React.createElement("strong",null,post.title),React.createElement("p",null,post.content),React.createElement("small",null,"鸥我 · 个人名片"))) : post.contentType === "demand" ? React.createElement("div",{className:"v25-share-card"},React.createElement("div",null,React.createElement("strong",null,post.title),React.createElement(V23Meta,{job:post}),React.createElement("small",null,"鸥我 · 正在找人")),React.createElement("div",{className:"v23-cover"},React.createElement(V19Cover,{job:post}))) : React.createElement(WhiteBoxCard, {
       key: ready ? "ready" : "loading", post, onClick: open, index: 0
     })));
 }
@@ -78768,7 +78770,9 @@ function OwoOfficialSuggestions({ phrases, onPick }) {
 
 function useOwoImageDraft(){const [files,setFiles]=useState([]);return {files,setFiles};}
 function OwoImagePicker({draft,disabled,onSend}){const ref=useRef(null);const [open,setOpen]=useState(false);const [items,setItems]=useState([]);const [chosen,setChosen]=useState([]);const urls=useRef([]);const close=()=>{urls.current.forEach(URL.revokeObjectURL);urls.current=[];setOpen(false);setItems([]);setChosen([]);};return React.createElement(React.Fragment,null,React.createElement('button',{type:'button',disabled,'aria-label':'选择图片',className:'owo-chat-image-picker',onClick:()=>{setOpen(true);const assets=Object.values(HOME_PATTERN_SURFACES).map(x=>x.image).filter(x=>typeof x==='string'&&x.startsWith('data:')).slice(0,15);Promise.all(assets.map(async(url,i)=>{const blob=await (await fetch(url)).blob();return {url,file:new File([blob],'album-'+i+'.'+(blob.type.split('/')[1]||'png'),{type:blob.type})};})).then(rows=>setItems(old=>old.length?old:rows)).catch(()=>{});}},React.createElement('svg',{width:22,height:22,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:1.6},React.createElement('rect',{x:3,y:3,width:18,height:18,rx:4}),React.createElement('circle',{cx:8,cy:8,r:1.5}),React.createElement('path',{d:'m3 17 6-6 5 5 3-3 4 4'}))),React.createElement('input',{ref,type:'file',accept:'image/*',multiple:true,style:{display:'none'},onChange:e=>{const f=Array.from(e.target.files||[]).filter(x=>x.type.startsWith('image/'));const rows=f.map(file=>{const url=URL.createObjectURL(file);urls.current.push(url);return {file,url};});setItems(old=>[...old,...rows]);e.target.value='';}}),open&&ReactDOM.createPortal(React.createElement('div',{className:'owo-v16-album',role:'dialog','aria-modal':true},React.createElement('header',null,React.createElement('button',{onClick:close},'取消'),React.createElement('strong',null,'相册'),React.createElement('button',{disabled:!chosen.length||disabled,onClick:()=>{onSend(chosen.map(x=>x.file));close();}},`发送（${chosen.length}/9）`)),React.createElement('div',{className:'owo-v16-album-grid'},items.map((item,i)=>{const n=chosen.indexOf(item);return React.createElement('button',{key:i,disabled:n<0&&chosen.length>=9,onClick:()=>setChosen(old=>old.includes(item)?old.filter(x=>x!==item):old.length<9?[...old,item]:old)},React.createElement('img',{src:item.url,alt:'相册图片'}),React.createElement('span',{className:n>=0?'selected':''},n>=0?n+1:''));})),React.createElement('button',{className:'owo-v16-add',onClick:()=>ref.current.click()},'从设备选择图片'),React.createElement('small',null,'单次最多发送9张图片')),owoMobileOverlayHost()));}
-function owoImageBatch(draft,update,extra,text){const files=draft.files.slice(0,9);if(!files.length)return false;draft.setFiles([]);const stamp=Date.now();const rows=files.map((file,i)=>({ ...extra,id:'image-'+stamp+'-'+i,sentAt:stamp+i,type:'image',text:'',imageSrc:URL.createObjectURL(file),imageFile:file,imageStatus:'loading'}));update(prev=>[...prev,...rows,...(text?[{...extra,id:'image-text-'+stamp,sentAt:stamp+files.length,text}]:[])]);return true;}
+function owoImageBatch(draft,update,extra,text){const files=draft.files.slice(0,9);if(!files.length)return false;draft.setFiles([]);const stamp=Date.now();const rows=files.map((file,i)=>({...extra,id:'image-'+stamp+'-'+i,sentAt:stamp+i,type:'image',text:'',imageSrc:URL.createObjectURL(file),imageFile:file,imageStatus:'loading'}));const batch=rows.length===1?rows[0]:{...rows[0],images:rows};update(prev=>[...prev,batch,...(text?[{...extra,id:'image-text-'+stamp,sentAt:stamp+files.length,text}]:[])]);const replyId='image-ai-'+stamp;update(prev=>[...prev,{id:replyId,sentAt:stamp+10,side:'ai',who:'ai',text:'正在理解图片…'}]);Promise.allSettled(rows.map(r=>{const im=new Image();im.src=r.imageSrc;return im.decode()})).then(results=>setTimeout(()=>update(prev=>prev.map(m=>m.id===replyId?{...m,text:results.some(r=>r.status==='rejected')?'有图片无法读取，请重新发送失败的图片。':`已收到你发来的${rows.length}张图片。${text?'我会结合你的文字一起理解。':''}你希望我重点分析哪些内容？（原型模拟回复）`}:m)),900));return true;}
+function OwoImageGroup({msg,avatar}){const h=React.createElement,[expanded,E]=useState(false);const images=msg.images;return h('div',{className:'v36-image-group'},h('div',{className:'v36-image-first'},h('button',{className:'v36-image-toggle',onClick:()=>E(!expanded)},expanded?'收起':'展开 '+images.length),h('div',{className:expanded?'v36-image-flat':'v36-image-stack'},!expanded&&images.slice(1,3).map((im,i)=>h('img',{key:im.id,className:'v36-stack-back v36-stack-'+i,src:im.imageSrc,alt:''})),h(OwoChatImage,{msg:images[0]}))),expanded&&images.slice(1).map(im=>h('div',{key:im.id,className:'v36-image-expanded'},h(OwoChatImage,{msg:im}),h('div',{className:'v36-repeat-avatar'},avatar))),expanded&&h('button',{className:'v36-image-toggle v36-image-end',onClick:()=>E(false)},'收起图片'));}
+
 function owoMobileOverlayHost(){return document.querySelector(".owo-phone-device") || document.querySelector(".owo-device-fallback") || document.getElementById("root");}
 function OwoChatImage({msg}){const [src,setSrc]=useState(msg.imageSrc);const [status,setStatus]=useState(msg.imageStatus||'done');const [progress,setProgress]=useState(0);const [open,setOpen]=useState(false);const [zoom,setZoom]=useState(1);const [saved,setSaved]=useState(false);const points=useRef(new Map());const start=useRef(null);const run=async()=>{setStatus('loading');setProgress(10);try{const img=new Image();img.src=msg.imageSrc;await img.decode();setProgress(45);const scale=Math.min(1,1600/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));c.getContext('2d').drawImage(img,0,0,c.width,c.height);const data=c.toDataURL('image/webp',.82);setProgress(80);await new Promise(r=>setTimeout(r,450));setSrc(data);setProgress(100);setStatus('done');}catch(e){setStatus('failed');}};useEffect(()=>{if(msg.imageFile)run();},[msg.id]);const close=()=>{setOpen(false);setZoom(1);points.current.clear();};return React.createElement('div',{className:'owo-chat-image-message'},React.createElement('button',{className:'owo-chat-image-tile',onClick:()=>{if(status==='done')setOpen(true);else if(status==='failed')run();},'aria-label':status==='failed'?'重试上传':'查看图片'},React.createElement('img',{src,alt:'图片消息'}),status!=='done'&&React.createElement('span',{className:'owo-chat-image-progress'},status==='failed'?'上传失败 · 重试':`上传中 ${progress}%`)),open&&ReactDOM.createPortal(React.createElement('div',{className:'owo-chat-image-view',role:'dialog','aria-modal':true,onClick:close},React.createElement('button',{className:'owo-chat-image-close',onClick:close,'aria-label':'关闭图片'},'×'),React.createElement('button',{className:'owo-v16-save','aria-label':'保存图片',onClick:e=>{e.stopPropagation();const a=document.createElement('a');a.href=src;a.download='OUO-image-'+msg.id+(src.startsWith('data:image/webp')?'.webp':src.startsWith('data:image/png')?'.png':'.jpg');document.body.appendChild(a);a.click();a.remove();setSaved(true);setTimeout(()=>setSaved(false),1800);}},React.createElement('svg',{width:26,height:26,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:1.6},React.createElement('path',{d:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5'})),saved?'已请求下载':'保存图片'),React.createElement('div',{className:'owo-chat-image-stage',onClick:e=>e.stopPropagation(),onWheel:e=>setZoom(z=>Math.max(1,Math.min(4,z+(e.deltaY<0?.25:-.25)))),onDoubleClick:()=>setZoom(z=>z===1?2:1),onPointerDown:e=>{e.currentTarget.setPointerCapture(e.pointerId);points.current.set(e.pointerId,[e.clientX,e.clientY]);if(points.current.size===2){const [a,b]=[...points.current.values()];start.current=[Math.hypot(a[0]-b[0],a[1]-b[1]),zoom];}},onPointerMove:e=>{if(!points.current.has(e.pointerId))return;points.current.set(e.pointerId,[e.clientX,e.clientY]);if(points.current.size===2&&start.current){const [a,b]=[...points.current.values()];setZoom(Math.max(1,Math.min(4,start.current[1]*Math.hypot(a[0]-b[0],a[1]-b[1])/Math.max(1,start.current[0]))));}},onPointerUp:e=>{points.current.delete(e.pointerId);start.current=null;},onPointerCancel:e=>{points.current.delete(e.pointerId);start.current=null;}},React.createElement('img',{src,alt:'图片',draggable:false,style:{transform:`scale(${zoom})`}}))),owoMobileOverlayHost()));}
 
@@ -80120,7 +80124,7 @@ function ChatScreen({
         gap: 8,
         flexDirection: alignRight ? "row-reverse" : "row"
       }
-    }, React.createElement(AvatarEl, null), msg.type==="image" ? React.createElement(OwoChatImage,{msg}) : React.createElement("div", {
+    }, React.createElement(AvatarEl, null), msg.type==="image" ? React.createElement(msg.images?OwoImageGroup:OwoChatImage,{msg,avatar:React.createElement(AvatarEl,null)}) : React.createElement("div", {
       onMouseDown: () => isMyMsg && startPressMsg(msg.id),
       onMouseUp: cancelPressMsg,
       onMouseLeave: cancelPressMsg,
@@ -80596,7 +80600,7 @@ function ChatScreen({
   }, "咨询结束")))), sharedDetailPost && React.createElement("div", {
     role: "dialog", "aria-modal": true, "aria-label": "分享内容详情",
     style: { position: "absolute", inset: 0, zIndex: 950, isolation: "isolate", background: T.bg }
-  }, sharedDetailPost.contentType === "demand" ? React.createElement(JobDetailScreen,{job:sharedDetailPost,user:{name:sharedDetailPost.authorName,seed:sharedDetailPost.authorSeed,bg:sharedDetailPost.authorBg},onBack:()=>setSharedDetailPost(null),onRegister:undefined,onApply:undefined}) : React.createElement(HomeScreen, {
+  }, sharedDetailPost.contentType === "profile" ? React.createElement(DetailScreen,{user:sharedDetailPost.profileUser||{name:sharedDetailPost.title,seed:sharedDetailPost.authorSeed,bg:sharedDetailPost.authorBg,bio:sharedDetailPost.content},onBack:()=>setSharedDetailPost(null),onChat:()=>setSharedDetailPost(null),followedMap:{}}) : sharedDetailPost.contentType === "demand" ? React.createElement(JobDetailScreen,{job:sharedDetailPost,user:{name:sharedDetailPost.authorName,seed:sharedDetailPost.authorSeed,bg:sharedDetailPost.authorBg},onBack:()=>setSharedDetailPost(null),onRegister:undefined,onApply:undefined}) : React.createElement(HomeScreen, {
     ...sharedHomeProps,
     initialSharedPost: sharedDetailPost,
     onSharedPostClose: () => setSharedDetailPost(null),
@@ -81704,7 +81708,7 @@ function CandidateChatScreen({
         gap: 8,
         flexDirection: onRight ? "row-reverse" : "row"
       }
-    }, avatar, msg.type==="image" ? React.createElement(OwoChatImage,{msg}) : React.createElement("div", {
+    }, avatar, msg.type==="image" ? React.createElement(msg.images?OwoImageGroup:OwoChatImage,{msg,avatar}) : React.createElement("div", {
       style: {
         maxWidth: "calc(100% - 76px)",
         width: "fit-content",
@@ -82996,7 +83000,7 @@ function AvatarScreen({
       size: 30
     }) : React.createElement(MyAIAv, {
       size: 30
-    }), item.type==="image" ? React.createElement(OwoChatImage,{msg:item}) : isTestReminder ? React.createElement(OwoAvatarTestMessage,{game:item.testGame,legacy:legacyTestsDemo,onOpen:setActiveTestGame}) : isMention ? React.createElement("button", {
+    }), item.type==="image" ? React.createElement(item.images?OwoImageGroup:OwoChatImage,{msg:item,avatar:React.createElement(MyAv,{size:30})}) : isTestReminder ? React.createElement(OwoAvatarTestMessage,{game:item.testGame,legacy:legacyTestsDemo,onOpen:setActiveTestGame}) : isMention ? React.createElement("button", {
       type: "button", className: "owo-avatar-mention-message", "data-owo-mention-id": item.id,
       onClick: event => openMention(item, event)
     }, React.createElement("span", null, item.text),
@@ -83183,7 +83187,7 @@ function AvatarScreen({
       gap: 9,
       alignItems: "center"
     }
-  }, React.createElement("div", {
+  }, React.createElement(OwoImagePicker,{draft:imageDraft,onSend:files=>{if(owoImageBatch({...imageDraft,files},setFeed,{side:"me"},inputVal.trim()))setInputVal("");}}), React.createElement("div", {
     className: "owo-ai-chat-input-shell CCBeam",
     style: {
       flex: 1,
@@ -86004,7 +86008,7 @@ const demandDateParts = value => {
 const demandDeadlineLabel = value => {
   const parts = demandDateParts(value);
   if (!parts) return "";
-  return `${parts.year}-${String(parts.month).padStart(2, "0")}-${String(parts.day).padStart(2, "0")}截止`;
+  return `${parts.year===new Date().getFullYear()?"":parts.year+"年"}${parts.month}月${parts.day}日截止`;
 };
 const demandIsDeadlineClosed = demand => {
   const parts = demandDateParts(demand?.deadline);
@@ -88438,7 +88442,9 @@ function InterviewDataScreen({
     }
   }, React.createElement(StatusBar), React.createElement('div', {
     style: {
-      padding: "var(--owo-safe-status-top) 20px 14px",
+      padding: "var(--owo-safe-status-top) 20px 0",
+      height: "calc(var(--owo-safe-status-top) + 44px)",
+      boxSizing: "border-box",
       display: "flex",
       alignItems: "center",
       background: T.navBg,
@@ -88472,7 +88478,7 @@ function InterviewDataScreen({
     }
   }, job.title)), React.createElement('div', {
     style: {
-      padding: "12px 18px 0"
+      padding: "8px 18px 0"
     },
     __self: this,
     __source: {
@@ -89134,14 +89140,16 @@ function RecruitmentScreen({
     }
   }, React.createElement(StatusBar), React.createElement('div', {
     style: {
-      padding: "var(--owo-safe-status-top) 20px 14px",
+      padding: "var(--owo-safe-status-top) 20px 0",
+      height: "calc(var(--owo-safe-status-top) + 44px)",
+      boxSizing: "border-box",
       display: "flex",
       alignItems: "center",
       background: T.navBg,
       backdropFilter: "blur(12px)",
       flexShrink: 0,
       position: "relative",
-      borderBottom: `1px solid ${T.hairline}`
+      borderBottom: "none"
     },
     __self: this,
     __source: {
@@ -89204,7 +89212,7 @@ function RecruitmentScreen({
       fontSize: 14,
       fontWeight: 800,
       color: T.text1,
-      margin: "2px 0 10px"
+      margin: "0 0 10px"
     }
   }, "找人数据"), React.createElement('div', {
     style: {
@@ -89468,17 +89476,18 @@ function v19City(value){return String(value||'').match(/北京|上海|广州|深
 function v27City(title,body,tags){const values=[...new Set((tags||[]).map(v19City).filter(Boolean))];if(values.length===1)return values[0];if(values.length>1)return "";const text=title+" "+body;const found=[];let rest=text,city;while((city=v19City(rest))){found.push(city);rest=rest.split(city).join("");}return [...new Set(found)].length===1?found[0]:"";}
 function V21DemoJob(job,i=0){if(!job||!job.id||String(job.id).startsWith("j_new_")||Array.isArray(job.images))return job;i=Array.from(String(job.id||job.title||"")).reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,0)%9;const n=Number(job.registrationCount??job.applyCount)||0;const pool=Object.values(HOME_PATTERN_SURFACES).map(x=>x.image).filter(x=>typeof x==="string"&&x.startsWith("data:"));return {...job,images:job.images?.length?job.images:(i%3!==2&&i<9&&pool.length?[pool[i%pool.length]]:[]),participantAvatars:job.participantAvatars?.length?job.participantAvatars:Array.from({length:Math.min(n,2)},(_,j)=>avUrl(CEO_USERS[(i+j)%CEO_USERS.length]?.seed||"demo"))};}
 function V19Meta({job}){const h=React.createElement,t=demandTypeOf(job),city=job.city??v19City(job.location),n=Number(job.registrationCount??job.applyCount)||0,avatars=(V21DemoJob(job).participantAvatars||[]).slice(0,2);return h('div',{className:'v19-meta',style:{color:T.text3}},h(DemandTypeIcon,{type:t,color:V19Colors[t]||'#888',size:12}),h('span',{className:'v19-type'},demandTypeLabelOf(job)),city&&h('span',{className:'v19-city'},'· '+city),n>0&&h('span',{className:'v19-people',title:n+'人已报名'},avatars.slice(0,n).map((a,i)=>h('img',{key:i,src:a,alt:'',style:{borderColor:T.bg}})),h('span',null,n>=1000?(n/1000).toFixed(1)+'k':n)));}
-function V19Cover({job}){job=V21DemoJob(job);const h=React.createElement,t=demandTypeOf(job),c=V19Colors[t]||'#888888';return job.images?.length?h('img',{className:'v19-cover-img',src:job.images[0],alt:'需求封面'}):h('div',{className:'v18-cover v24-text-cover',style:{background:`color-mix(in srgb, ${c} ${T._theme==='dark'?15:9}%, ${T.bgCard})`,color:T.text1}},h('strong',null,job.title));}
-function V23Meta({job}){const h=React.createElement,t=demandTypeOf(job),city=job.city||v19City(job.location);return h('div',{className:'v23-meta'},h(DemandTypeIcon,{type:t,color:V19Colors[t]||'#888',size:14}),h('span',null,demandTypeLabelOf(job)),city&&h('span',null,'· '+city));}
+function V19Cover({job}){job=V21DemoJob(job);const h=React.createElement,templates=[{bg:'linear-gradient(145deg,#F4EDE2 0%,#E7DCCB 100%)',ink:'#302B28',accent:'#B98D67',pattern:'radial-gradient(circle at 82% 18%,rgba(185,141,103,.24) 0 13%,transparent 13.5%),linear-gradient(135deg,transparent 58%,rgba(185,141,103,.12) 58% 60%,transparent 60%)'},{bg:'linear-gradient(145deg,#E9E5F6 0%,#D8D0EC 100%)',ink:'#342C49',accent:'#8E7CC1',pattern:'radial-gradient(circle at 84% 22%,rgba(142,124,193,.24) 0 18%,transparent 18.5%),linear-gradient(35deg,transparent 58%,rgba(142,124,193,.13) 58% 60%,transparent 60%)'},{bg:'linear-gradient(145deg,#E8EEE8 0%,#D3E1D7 100%)',ink:'#2F4439',accent:'#6D9A80',pattern:'radial-gradient(circle at 85% 20%,rgba(109,154,128,.24) 0 15%,transparent 15.5%),linear-gradient(135deg,transparent 60%,rgba(109,154,128,.14) 60% 62%,transparent 62%)'},{bg:'linear-gradient(145deg,#F5E6EB 0%,#EBD3DC 100%)',ink:'#4B303C',accent:'#B77A91',pattern:'radial-gradient(circle at 82% 18%,rgba(183,122,145,.24) 0 16%,transparent 16.5%),linear-gradient(35deg,transparent 62%,rgba(183,122,145,.14) 62% 64%,transparent 64%)'}];const key=String(job.id||job.title||'demand');let hash=0;for(let i=0;i<key.length;i++)hash=(hash*31+key.charCodeAt(i))>>>0;const p=templates[Number.isInteger(job.coverTemplateId)?job.coverTemplateId%templates.length:hash%templates.length];return job.images?.length?h('img',{className:'v19-cover-img',src:job.images[0],alt:'需求封面'}):h('div',{className:'v18-cover v24-text-cover v32-auto-cover',style:{background:p.bg,color:p.ink,'--v32-accent':p.accent,'--v32-pattern':p.pattern}},h('span',{className:'v32-cover-kicker'},'OUO · OPEN CALL'),h('strong',null,String(job.title||'寻找志同道合的伙伴').slice(0,20)),h('span',{className:'v32-cover-mark','aria-hidden':'true'}));}
+function V23Meta({job,showDeadline=false}){const h=React.createElement,t=demandTypeOf(job),city=job.city||v19City(job.location);return h('div',{className:'v23-meta'},h(DemandTypeIcon,{type:t,color:V19Colors[t]||'#888',size:14}),h('span',null,demandTypeLabelOf(job)),city&&h('span',null,'· '+city),showDeadline&&demandDeadlineLabel(job.deadline)&&h('span',null,'· '+demandDeadlineLabel(job.deadline)));}
 function V23People({job}){const h=React.createElement,n=Number(job.registrationCount??job.applyCount)||0,avatars=(V21DemoJob(job).participantAvatars||[]).slice(0,Math.min(n,3));return n>0?h('div',{className:'v23-people'},h('span',null,avatars.map((a,i)=>h('img',{key:i,src:a,alt:''}))),h('span',null,`${n}人已报名`)):null;}
 function V23ManageCard({job,publisher,application,status,onOpen,onApplicants,unread=0}){const h=React.createElement,own=!application,st=(status|| (job.listed===false?'待发布':job.paused?'已暂停':demandIsDeadlineClosed(job)?'已截止':'进行中')).replace('报名已截止','已截止'),stamp=resolveImTimestamp(job.publishedAt??job.createdAt),d=stamp==null?null:new Date(stamp),date=d&&!isNaN(d.getTime())?`${d.getFullYear()===new Date().getFullYear()?'':d.getFullYear()+'年'}${d.getMonth()+1}月${d.getDate()}日发布`:'未发布',state=application?.status==='已取消'?'已取消':'已报名';const mark=()=>h('span',{className:'v23-state','data-state':st},h('i'),st);return h('article',{className:'v23-card v24-manage',style:{background:T.bgCard,color:T.text1}},h('header',null,own?mark():h('span',{className:'v23-publisher'},h(CeoAvPlain,{seed:publisher?.seed||publisher?.name||'publisher',bg:publisher?.bg,size:26}),publisher?.name||'发布者'),!own&&h('span',{className:'v23-state','data-state':state},state)),h('button',{className:'v23-card-content',onClick:onOpen},h('div',{className:'v23-card-copy'},h('strong',null,job.title),h(V23Meta,{job}),h(V23People,{job}),!own&&mark()),h('div',{className:'v23-cover'},h(V19Cover,{job}))),own&&h('footer',null,h('small',null,st==='待发布'?'未发布':date),h('button',{className:'v23-action v25-link',onClick:onApplicants},'查看报名',unread>0&&h('i',{className:'v27-dot','aria-label':'有未读报名'}))));}
 function V23Participant({c,onOpen,hasScore,unread}){const h=React.createElement;return h('article',{className:'v23-participant v24-participant'},h('div',{className:'v23-part-row'},h('button',{className:'v24-person',onClick:onOpen},h(CeoAvPlain,{seed:c.seed,bg:c.bg,size:44}),h('div',{className:'v23-part-copy'},h('div',{className:'v23-part-name'},h('strong',null,c.name),h('span',{className:'v23-state','data-state':c.participantStatus},c.participantStatus)),h('small',{style:{color:hasScore&&c.score>=85?T.purple:T.text3}},hasScore?`匹配度 ${c.score}%`:c.participantStatus==='正在聊'?'已与找人助手开始沟通':c.participantStatus==='已取消报名'?'已取消本次报名':'匹配度待生成'))),h('button',{className:'v23-action',onClick:onOpen},'与TA聊聊',unread&&h('i',{className:'v27-dot','aria-label':'未读报名'}))));}
-function V18DemandCard({job,onClick}){const h=React.createElement;return h('button',{className:'v18-card v24-feed',onClick,style:{color:T.text1}},h(V19Cover,{job}),V21DemoJob(job).images?.length?h('div',{className:'v18-card-title'},job.title):null,h(V23Meta,{job}),h(V23People,{job}));}
+function V18DemandCard({job,onClick}){const h=React.createElement;return h('button',{className:'v18-card v24-feed',onClick,style:{color:T.text1}},h('div',{className:'v31-feed-cover','data-photo':!!V21DemoJob(job).images?.length},h(V19Cover,{job}),h('div',{className:'v31-cover-label'},h(V23Meta,{job}))),h('div',{className:'v18-card-title'},job.title),h(V23People,{job}));}
 function V19Filter({filters,value,onSelect,onClose}){const h=React.createElement;return h('div',{className:'v19-filter-layer'},h('div',{className:'v19-filter-shade',onClick:onClose}),h('div',{className:'v19-filter-panel',style:{background:T.bg,color:T.text1}},h('div',{className:'v19-filter-head'},'需求类型',h('button',{onClick:onClose,'aria-label':'收起需求类型',className:'v20-filter-close'},h('svg',{width:18,height:18,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:1.8,strokeLinecap:'round',strokeLinejoin:'round'},h('path',{d:'M6 15l6-6 6 6'})))),h('div',{className:'v19-filter-grid'},filters.map(f=>h('button',{key:f,onClick:()=>onSelect(f),'aria-pressed':value===f},h('span',{style:{background:value===f?'rgba(159,151,235,.18)':T.bgLight}},h(DemandTypeIcon,{type:f,color:V19Colors[f]||T.text3,size:22})),h('small',{style:{color:value===f?T.purple:T.text2}},f))))));}
 function V21Viewer({images,index,setIndex,onClose}){const h=React.createElement;const touch=useRef(0);const [zoom,setZoom]=useState(1);const [saved,setSaved]=useState(false);useEffect(()=>setZoom(1),[index]);return ReactDOM.createPortal(h('div',{className:'v21-viewer',role:'dialog','aria-label':'图片查看'},h('header',null,h('button',{onClick:onClose,'aria-label':'关闭图片'},'×'),h('span',null,images.length>1?`${index+1}/${images.length}`:''),h('button',{'aria-label':'保存图片',onClick:()=>{const a=document.createElement('a');a.href=images[index];a.download='OUO-image-'+(index+1);a.click();setSaved(true);setTimeout(()=>setSaved(false),1500)}},h('svg',{width:22,height:22,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:1.7},h('path',{d:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5'})))),h('div',{className:'v21-viewer-stage',onTouchStart:e=>touch.current=e.touches[0].clientX,onTouchEnd:e=>{const d=e.changedTouches[0].clientX-touch.current;if(Math.abs(d)>35&&zoom===1)setIndex(i=>Math.max(0,Math.min(images.length-1,i+(d<0?1:-1))))},onDoubleClick:()=>setZoom(z=>z===1?2:1),onWheel:e=>setZoom(z=>Math.max(1,Math.min(4,z+(e.deltaY<0?.25:-.25))))},h('img',{src:images[index],style:{transform:`scale(${zoom})`},alt:'图片'})),saved&&h('small',null,'已请求下载')),owoMobileOverlayHost());}
-function V21Share({job,publisher,onClose,own=false}){const h=React.createElement;const [mode,setMode]=useState(''),[query,setQuery]=useState(''),[selected,setSelected]=useState([]),[reason,setReason]=useState(''),[note,setNote]=useState('');const contacts=window.__owoV26ShareContacts||{};const post={...job,contentType:'demand',authorName:publisher?.name||contacts.selfName,authorSeed:publisher?.seed||'owo-me',authorBg:publisher?.bg,images:job.images||[]};if(mode==='私信好友')return h(OwoPostShareFriendPicker,{post,contacts,onClose:()=>setMode(''),onSend:async(p,f)=>{await owoSendPostShares(p,f);onClose();return true}});const card=h('div',{className:'v25-share-card'},h('div',null,h('strong',null,job.title),h(V23Meta,{job}),h('small',null,'鸥我 · 正在找人')),h('div',{className:'v23-cover'},h(V19Cover,{job})));const action=(label,fn,disabled=false)=>h('button',{className:'v25-share-primary',onClick:fn,disabled},label);return h('div',{className:'v21-share',onClick:onClose},h('div',{style:{background:T.bgCard,color:T.text1},onClick:e=>e.stopPropagation()},h('strong',null,mode||'分享至'),!mode?h('div',{className:'v22-share-options'},[['私信好友','chat-circle'],['微信好友','wechat-logo'],['举报','warning-circle']].filter(([label])=>!own||label!=='举报').map(([label,icon])=>h('button',{key:label,onClick:()=>setMode(label)},h('i',null,h(PhosphorIcon,{name:icon,size:25,color:label==='微信好友'?'#07C160':T.purple})),label))):mode==='微信好友'?h(React.Fragment,null,card,h('small',null,'微信链接卡片预览'),action('模拟打开微信',()=>setMode('微信分享演示'))):mode==='微信分享演示'?h(React.Fragment,null,card,h('p',null,'模拟微信会话选择及发送，未调用微信。'),action('模拟发送',()=>setMode('微信分享完成'))):mode==='举报'?h(React.Fragment,null,['虚假或诈骗信息','广告及垃圾信息','不当内容','其他'].map(x=>h('label',{className:'v25-friend',key:x},h('input',{type:'radio',checked:reason===x,onChange:()=>setReason(x)}),x)),h('textarea',{className:'v25-share-input',placeholder:'补充说明（选填）',value:note,onChange:e=>setNote(e.target.value)}),action('提交举报',()=>setMode('举报已提交'),!reason)):h('p',null,mode==='举报已提交'?'感谢你的反馈，平台将审核相关内容。':'微信分享为本地演示，未实际发送。'),h('button',{className:'v25-share-cancel',onClick:mode==='举报已提交'?onClose:mode?()=>setMode(''):onClose},mode==='举报已提交'?'完成':mode?'返回':'取消')));}
-function V18DemandBody({demand,publisher={},onViewPublisher,hideAuthor=false}){const h=React.createElement;const [index,setIndex]=useState(0);const images=V21DemoJob(demand).images||[];const [viewer,setViewer]=useState(false);return h('div',{className:'v18-body'+(!images.length?' v26-text-demand':''),style:{color:T.text1}},!hideAuthor&&h('button',{className:'v18-author',onClick:onViewPublisher,style:{color:T.text1}},h(CeoAvPlain,{seed:publisher.seed||'PublishPreview',bg:publisher.bg||'ddd6fe',size:34}),h('span',null,publisher.name||'我的公开名片')),images.length?h('div',{className:'v18-gallery '+(images.length>1?'v29-multi':'v29-single')},h(HomeHumanImageGrid,{images,showDots:images.length>1,onImageClick:i=>{setIndex(i);setViewer(true)}}),viewer&&h(V21Viewer,{images,index,setIndex,onClose:()=>setViewer(false)})):null,h('div',{className:!images.length?'v28-text-head':'v28-image-head'},h('h2',null,demand.title||'未填写标题'),h(V23Meta,{job:demand})),(demand.tags||[]).length>0&&h('div',{className:'v18-tags',style:{color:T.purple}},(demand.tags||[]).map(t=>h('span',{key:t,className:'v20-tag', 'data-tone':Array.from(t).reduce((a,c)=>(a*31+c.codePointAt(0))>>>0,0)%5, 'data-dark':T._theme==='dark'?'1':'0'},t))),demand.v18Body?h('div',{className:'v18-rich'},demand.v18Body.split('\n').map((line,i)=>h('div',{key:i},line.split(/(\*\*.*?\*\*)/g).map((part,j)=>part.startsWith('**')?h('strong',{key:j},part.slice(2,-2)):part)||'\u00a0'))):demandViewerSections(demand).map((x,i)=>h('section',{key:i},h('strong',null,x.title),h('p',null,x.content))),h('small',{style:{color:T.text3}},demandPublishedAtLabel(demand)||'发布后显示时间'),h(V23People,{job:demand}));}
-function V18DemandEditor({onBack,onPublish,publisher,initialJob,onDelete}){const h=React.createElement;const [step,setStep]=useState(initialJob?2:1),[type,setType]=useState(initialJob?.type||''),[custom,setCustom]=useState(initialJob?.customDemandType||''),[brief,setBrief]=useState(initialJob?.description||''),[title,setTitle]=useState(initialJob?.title||''),[body,setBody]=useState(initialJob?.v18Body|| (initialJob?demandViewerSections(initialJob).map(x=>'**'+x.title+'**\n'+x.content).join('\n\n'):'')),[images,setImages]=useState(initialJob?.images||[]),[tags,setTags]=useState(initialJob?.tags||[]),[tag,setTag]=useState(''),[error,setError]=useState(''),[listening,setListening]=useState(false),[busy,setBusy]=useState(false),[album,setAlbum]=useState(false),[albumItems,setAlbumItems]=useState([]),[chosen,setChosen]=useState([]),[preview,setPreview]=useState(null);const drag=useRef(null),file=useRef(null),editor=useRef(null),rec=useRef(null),range=useRef(null);useEffect(()=>()=>{try{rec.current?.abort()}catch(e){}},[]);const voice=()=>{if(listening){rec.current?.stop();setListening(false);return;}const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){setError('当前浏览器不支持语音识别，请使用文字输入');return;}try{const r=new R();rec.current=r;r.lang='zh-CN';r.continuous=true;r.interimResults=true;const base=brief;r.onresult=e=>setBrief([base,Array.from(e.results).map(x=>x[0].transcript).join('')].filter(Boolean).join(' ').slice(0,500));r.onerror=()=>{setError('语音识别未完成，可继续文字输入');setListening(false)};r.onend=()=>setListening(false);r.start();setListening(true);setError('')}catch(e){setError('无法启动语音识别')}};const readFiles=async e=>{const files=Array.from(e.target.files||[]).filter(f=>f.type.startsWith('image/'));e.target.value='';const results=await Promise.all(files.map(f=>new Promise(resolve=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>resolve(null);r.readAsDataURL(f)})));setAlbumItems(old=>[...old,...results.filter(Boolean)])};const generate=()=>{if(!type||!brief.trim()||(type==='自定义需求'&&!custom.trim())){setError('请选择需求类型并描述需求');return;}setError('');setBusy(true);setTimeout(()=>{const lines=brief.trim().split(/(?<=[。！？；\n])/).map(x=>x.trim()).filter(Boolean);setTitle(brief.trim().split(/[，。！？；\n]/)[0].slice(0,30));setBody(lines.map((x,i)=>(i===0?'**需求说明**\n':'')+x).join('\n\n'));setTags([...new Set(brief.match(/北京|上海|深圳|广州|杭州|线上|线下|周末|免费|长期|远程|\d+元/g)||[])].slice(0,5));setBusy(false);setStep(2)},350)};const plain=body.replace(/\*\*/g,'').trim();const finalJob=()=>({...initialJob,type,customDemandType:custom,title:title.trim(),v18Body:body,images,tags,city:v27City(title,plain,tags),location:v27City(title,plain,tags),description:plain,target:plain,matchingCriteria:plain,viewerCopy:null,participationRequirements:'',other:'',summary:plain,requirements:plain,questions:[],publishedAt:initialJob?.publishedAt||Date.now()});const sync=()=>{if(!editor.current)return;if(editor.current.innerText.length>2000){editor.current.innerText=editor.current.innerText.slice(0,2000);const sel=window.getSelection();sel.selectAllChildren(editor.current);sel.collapseToEnd();}const walk=n=>n.nodeType===3?n.textContent:n.nodeName==='BR'?'\n':(['B','STRONG'].includes(n.nodeName)?'**'+Array.from(n.childNodes).map(walk).join('')+'**':Array.from(n.childNodes).map(walk).join('')+(['DIV','P'].includes(n.nodeName)?'\n':''));setBody(Array.from(editor.current.childNodes).map(walk).join('').trimEnd())};useEffect(()=>{if(step===2&&editor.current){editor.current.replaceChildren();body.split('\n').forEach((line,i)=>{const d=document.createElement('div');line.split(/(\*\*.*?\*\*)/g).forEach(p=>{if(p.startsWith('**')){const b=document.createElement('b');b.textContent=p.slice(2,-2);d.append(b)}else d.append(document.createTextNode(p))});if(!line)d.append(document.createElement('br'));editor.current.append(d)})}},[step]);const addTag=()=>{const t=tag.trim().replace(/^#/,'').slice(0,10);if(t&&tags.length<5&&!tags.includes(t)){setTags([...tags,t]);setTag('')}};const photos=h(React.Fragment,null,h('div',{className:'v18-photos'},images.map((src,i)=>h('div',{key:i,draggable:true,onDragStart:()=>drag.current=i,onDragOver:e=>e.preventDefault(),onDrop:e=>{e.preventDefault();const from=drag.current;if(from===null)return;setImages(old=>{const a=[...old];a.splice(i,0,a.splice(from,1)[0]);return a});drag.current=null;}},h('img',{src,onClick:()=>setPreview(i),alt:'预览图片'}),i===0&&h('span',{className:'v19-cover-label'},'封面'),h('button',{className:'v18-remove',onClick:()=>setImages(images.filter((_,j)=>j!==i)),'aria-label':'删除图片'},h('svg',{width:9,height:9,viewBox:'0 0 12 12',fill:'none',stroke:'currentColor',strokeWidth:1.5,strokeLinecap:'round'},h('path',{d:'M3 3l6 6M9 3L3 9'}))))),images.length<9&&h('button',{className:'v18-add',onClick:()=>{setAlbum(true);setChosen([]);setAlbumItems(Object.values(HOME_PATTERN_SURFACES).map(x=>x.image).filter(x=>typeof x==='string'&&x.startsWith('data:')).slice(0,15))}},'+'),h('input',{ref:file,type:'file',accept:'image/*',multiple:true,hidden:true,onChange:readFiles})),album&&h('div',{className:'owo-v16-album',style:{position:'absolute',inset:0,zIndex:100,background:T.bg,color:T.text1}},h('header',null,h('button',{onClick:()=>setAlbum(false)},'取消'),h('strong',null,'相册'),h('button',{disabled:!chosen.length,onClick:()=>{setImages(a=>[...a,...chosen].slice(0,9));setAlbum(false)}},'完成 '+chosen.length+'/'+(9-images.length))),h('div',{className:'owo-v16-album-grid'},albumItems.map((src,i)=>h('button',{key:i,disabled:!chosen.includes(src)&&chosen.length>=9-images.length,onClick:()=>setChosen(a=>a.includes(src)?a.filter(x=>x!==src):[...a,src])},h('img',{src}),h('span',{className:chosen.includes(src)?'selected':''},chosen.includes(src)?chosen.indexOf(src)+1:'')))),h('button',{className:'owo-v16-add',onClick:()=>file.current.click()},'从设备选择图片')),preview!==null&&h('div',{className:'v19-preview',onClick:()=>setPreview(null),onTouchStart:e=>drag.current=e.touches[0].clientX,onTouchEnd:e=>{const d=e.changedTouches[0].clientX-drag.current;if(Math.abs(d)>35){e.preventDefault();setPreview(i=>Math.max(0,Math.min(images.length-1,i+(d<0?1:-1))))}}},h('span',null,(preview+1)+' / '+images.length),h('img',{src:images[preview],alt:'图片预览'}),h('button',{onClick:()=>setPreview(null)},'×')));return h('div',{className:'v18-editor',style:{background:T.bg,color:T.text1,'--v18-border':T.hairline,'--v18-field':T.bgLight}},h(StatusBar),h('header',null,h(BackBtn,{onClick:()=>step===1||initialJob&&step===2?onBack():setStep(step-1)}),h('strong',null,step===1?'发布需求':step===2?'编辑需求':'预览'),h('span',null,'')),h('main',null,step===1?h(React.Fragment,null,h('h2',{className:'v19-heading'},'你想找什么样的人或资源？'),h('div',{className:'v19-expression'},h('label',null,'需求类型 ',h('span',{style:{color:'#C66'}},'*')),h('div',{className:'v19-type-field'},type==='自定义需求'?h('input',{autoFocus:true,value:custom,maxLength:8,onChange:e=>setCustom(e.target.value),placeholder:'输入需求类型'}):null,h('select',{value:type,onChange:e=>setType(e.target.value),className:type==='自定义需求'?'v19-custom-select':''},h('option',{value:''},'请选择需求类型'),DEMAND_TYPES.map(t=>h('option',{key:t},t))),type==='自定义需求'&&h('svg',{className:'v20-custom-arrow',width:16,height:16,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:1.8,strokeLinecap:'round'},h('path',{d:'M6 9l6 6 6-6'}))),h('div',{className:'v19-brief'},h('textarea',{value:brief,maxLength:500,onChange:e=>setBrief(e.target.value),placeholder:'语音输入 / 打字输入，例如：校内 AI 社团招新，希望找到对产品、技术或运营感兴趣的同学',rows:5}),h('small',{className:'v27-count'},brief.length+'/500')),h('div',{className:'v19-voice'},h('span',null,listening?'正在聆听…':'说说你的需求'),h('button',{onClick:voice,'aria-label':'语音输入'},h('svg',{width:25,height:25,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:1.8,strokeLinecap:'round'},h('rect',{x:9,y:3,width:6,height:12,rx:3}),h('path',{d:'M5 11a7 7 0 0 0 14 0M12 18v3m-3 0h6'}))))),h('label',null,'添加图片 ',h('small',{style:{fontWeight:400,color:T.text3}},'（选填）')),photos):step===2?h(React.Fragment,null,!initialJob&&h('small',{style:{color:T.purple}},'✦ AI 已帮你整理好，可以继续修改'),photos,h('label',null,'给你的需求起个标题'),h('div',{className:'v27-field'},h('input',{value:title,maxLength:30,onChange:e=>setTitle(e.target.value.slice(0,30)),placeholder:'输入标题'}),h('small',{className:'v27-count'},title.length+'/30')),h('label',null,'你想找什么样的人或资源？'),h('div',{className:'v18-editbox'},h('div',{ref:editor,contentEditable:true,suppressContentEditableWarning:true,onInput:sync,onPaste:e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'));sync()},className:'v18-content'}),h('small',{className:'v27-body-count v27-count'},plain.length+'/2000'),h('div',{className:'v18-toolbar'},h('button',{onMouseDown:e=>e.preventDefault(),onClick:()=>{editor.current.focus();document.execCommand('bold');sync()}},'B'),h('button',{onMouseDown:e=>e.preventDefault(),onClick:()=>{editor.current.focus();document.execCommand('insertLineBreak');sync()}},'↵'))),h('label',null,'添加标签 · '+tags.length+'/5'),h('div',{className:'v18-tags'},tags.map(t=>h('button',{key:t,onClick:()=>setTags(tags.filter(x=>x!==t))},h('span',null,t),h('svg',{width:10,height:10,viewBox:'0 0 12 12',fill:'none',stroke:'currentColor',strokeWidth:1.4,strokeLinecap:'round'},h('path',{d:'M3 3l6 6M9 3L3 9'}))))),tags.length<5&&h('div',{className:'v18-tagadd'},h('div',{className:'v27-field'},h('input',{value:tag,onChange:e=>setTag(e.target.value),onKeyDown:e=>{if(e.key==='Enter'){e.preventDefault();addTag()}},placeholder:'如：北京、线上、长期合作',maxLength:10}),h('small',{className:'v27-count'},tag.length+'/10')),h('button',{onClick:addTag},'添加'))):h(V18DemandBody,{demand:finalJob(),publisher})),h('footer',null,error&&h('small',{style:{color:'#d45b5b'}},error),h('div',{className:'v22-edit-actions'},initialJob&&onDelete&&h('button',{className:'v22-delete',onClick:()=>{if(window.confirm('确定删除这条需求？'))onDelete(initialJob)}},'删除'),h(PurpleBtn,{onClick:()=>{if(step===1)generate();else if(step===2){if(title.length>30||plain.length>2000){setError('标题最多30字，正文最多2000字');return;}if(!title.trim()||!plain){setError('请填写标题和关键信息');return;}setError('');if(initialJob)onPublish(finalJob());else setStep(3)}else onPublish(finalJob())}},busy?'正在整理…':initialJob?'保存并更新':step===1?'AI 帮我整理':step===2?'预览需求':'确认发布'))));}
+function V21Share({job,publisher,onClose,own=false}){const h=React.createElement;const [mode,setMode]=useState(''),[query,setQuery]=useState(''),[selected,setSelected]=useState([]),[reason,setReason]=useState(''),[note,setNote]=useState('');const contacts=window.__owoV26ShareContacts||{};const post={...V21DemoJob(job),contentType:'demand',authorName:publisher?.name||contacts.selfName,authorSeed:publisher?.seed||'owo-me',authorBg:publisher?.bg,images:V21DemoJob(job).images||[]};if(mode==='私信好友')return h(OwoPostShareFriendPicker,{post,contacts,onClose:()=>setMode(''),onSend:async(p,f)=>{await owoSendPostShares(p,f);onClose();return true}});const card=h('div',{className:'v25-share-card'},h('div',null,h('strong',null,job.title),h(V23Meta,{job}),h('small',null,'鸥我 · 正在找人')),h('div',{className:'v23-cover'},h(V19Cover,{job})));const action=(label,fn,disabled=false)=>h('button',{className:'v25-share-primary',onClick:fn,disabled},label);return h('div',{className:'v21-share',onClick:onClose},h('div',{style:{background:T.bgCard,color:T.text1},onClick:e=>e.stopPropagation()},h('strong',null,mode||'分享至'),!mode?h('div',{className:'v22-share-options'},[['私信好友','chat-circle'],['微信好友','wechat-logo'],['举报','warning-circle']].filter(([label])=>!own||label!=='举报').map(([label,icon])=>h('button',{key:label,onClick:()=>setMode(label)},h('i',null,h(PhosphorIcon,{name:icon,size:25,color:label==='微信好友'?'#07C160':T.purple})),label))):mode==='微信好友'?h(React.Fragment,null,card,h('small',null,'微信链接卡片预览'),action('模拟打开微信',()=>setMode('微信分享演示'))):mode==='微信分享演示'?h(React.Fragment,null,card,h('p',null,'模拟微信会话选择及发送，未调用微信。'),action('模拟发送',()=>setMode('微信分享完成'))):mode==='举报'?h(React.Fragment,null,['虚假或诈骗信息','广告及垃圾信息','不当内容','其他'].map(x=>h('label',{className:'v25-friend',key:x},h('input',{type:'radio',checked:reason===x,onChange:()=>setReason(x)}),x)),h('textarea',{className:'v25-share-input',placeholder:'补充说明（选填）',value:note,onChange:e=>setNote(e.target.value)}),action('提交举报',()=>setMode('举报已提交'),!reason)):h('p',null,mode==='举报已提交'?'感谢你的反馈，平台将审核相关内容。':'微信分享为本地演示，未实际发送。'),h('button',{className:'v25-share-cancel',onClick:mode==='举报已提交'?onClose:mode?()=>setMode(''):onClose},mode==='举报已提交'?'完成':mode?'返回':'取消')));}
+function V18DemandBody({demand,publisher={},onViewPublisher,hideAuthor=false,compactPreview=false}){const h=React.createElement;const [index,setIndex]=useState(0);const images=V21DemoJob(demand).images||[];const [viewer,setViewer]=useState(false);return h('div',{className:'v18-body',style:{color:T.text1}},!hideAuthor&&h('button',{className:'v18-author',onClick:onViewPublisher,style:{color:T.text1,...(compactPreview?{padding:'8px 0 12px'}:{})}},h(CeoAvPlain,{seed:publisher.seed||'PublishPreview',bg:publisher.bg||'ddd6fe',size:34}),h('span',null,publisher.name||'我的公开名片')),images.length?h('div',{className:'v18-gallery '+(images.length>1?'v29-multi':'v29-single')},h(HomeHumanImageGrid,{images,showDots:images.length>1,onImageClick:i=>{setIndex(i);setViewer(true)}}),viewer&&h(V21Viewer,{images,index,setIndex,onClose:()=>setViewer(false)})):h('div',{className:'v33-template-gallery'},h(V19Cover,{job:demand})),h('div',{className:'v28-image-head'},h('h2',null,demand.title||'未填写标题'),h(V23Meta,{job:demand,showDeadline:true})),(demand.tags||[]).length>0&&h('div',{className:'v18-tags',style:{color:T.purple}},(demand.tags||[]).map(t=>h('span',{key:t,className:'v20-tag', 'data-tone':Array.from(t).reduce((a,c)=>(a*31+c.codePointAt(0))>>>0,0)%5, 'data-dark':T._theme==='dark'?'1':'0'},t))),demand.v18Body?h('div',{className:'v18-rich'},demand.v18Body.split('\n').map((line,i)=>h('div',{key:i},line.split(/(\*\*.*?\*\*)/g).map((part,j)=>part.startsWith('**')?h('strong',{key:j},part.slice(2,-2)):part)||'\u00a0'))):demandViewerSections(demand).map((x,i)=>h('section',{key:i},h('strong',null,x.title),h('p',null,x.content))),h('small',{style:{color:T.text3}},demandPublishedAtLabel(demand)||'发布后显示时间'),h(V23People,{job:demand}));}
+function V35Calendar({value,onClose,onSave}){const h=React.createElement,now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),p=demandDateParts(value),valid=p&&new Date(p.year,p.month-1,p.day)>today;const [year,Y]=useState(valid?p.year:now.getFullYear()),[month,M]=useState(valid?p.month:now.getMonth()+1),[chosen,C]=useState(valid?`${p.year}-${String(p.month).padStart(2,'0')}-${String(p.day).padStart(2,'0')}`:'');const max=now.getFullYear()+10;const shift=n=>{const dt=new Date(year,month-1+n,1);if(dt<new Date(now.getFullYear(),now.getMonth(),1)||dt.getFullYear()>max)return;Y(dt.getFullYear());M(dt.getMonth()+1)};return h('div',{className:'v35-calendar-overlay',onClick:onClose},h('section',{className:'v35-calendar',role:'dialog','aria-modal':true,'aria-label':'报名截止时间',onClick:e=>e.stopPropagation(),style:{background:T.bgCard,color:T.text1}},h('div',{className:'v35-month'},h('button',{onClick:()=>shift(-1),disabled:year===now.getFullYear()&&month===now.getMonth()+1},h('svg',{width:18,height:18,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:1.8,strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':true},h('path',{d:'M15 6l-6 6 6 6'}))),h('select',{'aria-label':'年份',value:year,onChange:e=>{const y=+e.target.value;Y(y);if(y===now.getFullYear()&&month<now.getMonth()+1)M(now.getMonth()+1)}},Array.from({length:11},(_,i)=>h('option',{key:i,value:now.getFullYear()+i},now.getFullYear()+i+'年'))),h('select',{'aria-label':'月份',value:month,onChange:e=>M(+e.target.value)},Array.from({length:12},(_,i)=>i+1).filter(m=>year!==now.getFullYear()||m>=now.getMonth()+1).map(m=>h('option',{key:m,value:m},m+'月'))),h('button',{onClick:()=>shift(1),disabled:year===max&&month===12},h('svg',{width:18,height:18,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:1.8,strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':true},h('path',{d:'M9 6l6 6-6 6'})))),h('div',{className:'v35-days'},['日','一','二','三','四','五','六'].map(w=>h('small',{key:w},w)),Array.from({length:new Date(year,month-1,1).getDay()},(_,i)=>h('span',{key:'blank'+i})),Array.from({length:new Date(year,month,0).getDate()},(_,i)=>{const d=i+1,k=`${year}-${String(month).padStart(2,'0')}-${String(d).padStart(2,'0')}`;return h('button',{key:k,disabled:new Date(year,month-1,d)<=today,'aria-pressed':chosen===k,onClick:()=>onSave(k)},d)})),value&&h('button',{className:'v35-unlimited',onClick:()=>onSave('')},'设为永不')));}
+function V18DemandEditor({onBack,onPublish,publisher,initialJob,onDelete}){const h=React.createElement;const [step,setStep]=useState(initialJob?2:1),[type,setType]=useState(initialJob?.type||''),[custom,setCustom]=useState(initialJob?.customDemandType||''),[brief,setBrief]=useState(initialJob?.description||''),[title,setTitle]=useState(initialJob?.title||''),[body,setBody]=useState(initialJob?.v18Body|| (initialJob?demandViewerSections(initialJob).map(x=>'**'+x.title+'**\n'+x.content).join('\n\n'):'')),[images,setImages]=useState(initialJob?.images||[]),[tags,setTags]=useState(initialJob?.tags||[]),[tag,setTag]=useState(''),[error,setError]=useState(''),[listening,setListening]=useState(false),[busy,setBusy]=useState(false),[album,setAlbum]=useState(false),[albumItems,setAlbumItems]=useState([]),[chosen,setChosen]=useState([]),[preview,setPreview]=useState(null),[deadline,setDeadline]=useState(initialJob?.deadline||""),[deadlineOpen,setDeadlineOpen]=useState(false);const drag=useRef(null),file=useRef(null),editor=useRef(null),rec=useRef(null),range=useRef(null);useEffect(()=>()=>{try{rec.current?.abort()}catch(e){}},[]);const voice=()=>{if(listening){rec.current?.stop();setListening(false);return;}const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){setError('当前浏览器不支持语音识别，请使用文字输入');return;}try{const r=new R();rec.current=r;r.lang='zh-CN';r.continuous=true;r.interimResults=true;const base=brief;r.onresult=e=>setBrief([base,Array.from(e.results).map(x=>x[0].transcript).join('')].filter(Boolean).join(' ').slice(0,500));r.onerror=()=>{setError('语音识别未完成，可继续文字输入');setListening(false)};r.onend=()=>setListening(false);r.start();setListening(true);setError('')}catch(e){setError('无法启动语音识别')}};const readFiles=async e=>{const files=Array.from(e.target.files||[]).filter(f=>f.type.startsWith('image/'));e.target.value='';const results=await Promise.all(files.map(f=>new Promise(resolve=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>resolve(null);r.readAsDataURL(f)})));setAlbumItems(old=>[...old,...results.filter(Boolean)])};const generate=()=>{if(!type||!brief.trim()||(type==='自定义需求'&&!custom.trim())){setError('请选择需求类型并描述需求');return;}setError('');setBusy(true);setTimeout(()=>{const lines=brief.trim().split(/(?<=[。！？；\n])/).map(x=>x.trim()).filter(Boolean);setTitle(brief.trim().split(/[，。！？；\n]/)[0].slice(0,20));setBody(lines.map((x,i)=>(i===0?'**需求说明**\n':'')+x).join('\n\n'));setTags([...new Set(brief.match(/北京|上海|深圳|广州|杭州|线上|线下|周末|免费|长期|远程|\d+元/g)||[])].slice(0,5));setBusy(false);setStep(2)},350)};const plain=body.replace(/\*\*/g,'').trim();const templateId=useRef(initialJob?.coverTemplateId ?? Math.floor(Math.random()*4));const finalJob=()=>({...initialJob,coverTemplateId:templateId.current,deadline,type,customDemandType:custom,title:title.trim(),v18Body:body,images,tags,city:v27City(title,plain,tags),location:v27City(title,plain,tags),description:plain,target:plain,matchingCriteria:plain,viewerCopy:null,participationRequirements:'',other:'',summary:plain,requirements:plain,questions:[],publishedAt:initialJob?.publishedAt||Date.now()});const sync=()=>{if(!editor.current)return;if(editor.current.innerText.length>2000){editor.current.innerText=editor.current.innerText.slice(0,2000);const sel=window.getSelection();sel.selectAllChildren(editor.current);sel.collapseToEnd();}const walk=n=>n.nodeType===3?n.textContent:n.nodeName==='BR'?'\n':(['B','STRONG'].includes(n.nodeName)?'**'+Array.from(n.childNodes).map(walk).join('')+'**':Array.from(n.childNodes).map(walk).join('')+(['DIV','P'].includes(n.nodeName)?'\n':''));setBody(Array.from(editor.current.childNodes).map(walk).join('').trimEnd())};useEffect(()=>{if(step===2&&editor.current){editor.current.replaceChildren();body.split('\n').forEach((line,i)=>{const d=document.createElement('div');line.split(/(\*\*.*?\*\*)/g).forEach(p=>{if(p.startsWith('**')){const b=document.createElement('b');b.textContent=p.slice(2,-2);d.append(b)}else d.append(document.createTextNode(p))});if(!line)d.append(document.createElement('br'));editor.current.append(d)})}},[step]);const addTag=()=>{const t=tag.trim().replace(/^#/,'').slice(0,10);if(t&&tags.length<5&&!tags.includes(t)){setTags([...tags,t]);setTag('')}};const photos=h(React.Fragment,null,h('div',{className:'v18-photos'},images.map((src,i)=>h('div',{key:i,draggable:true,onDragStart:()=>drag.current=i,onDragOver:e=>e.preventDefault(),onDrop:e=>{e.preventDefault();const from=drag.current;if(from===null)return;setImages(old=>{const a=[...old];a.splice(i,0,a.splice(from,1)[0]);return a});drag.current=null;}},h('img',{src,onClick:()=>setPreview(i),alt:'预览图片'}),i===0&&h('span',{className:'v19-cover-label'},'封面'),h('button',{className:'v18-remove',onClick:()=>setImages(images.filter((_,j)=>j!==i)),'aria-label':'删除图片'},h('svg',{width:9,height:9,viewBox:'0 0 12 12',fill:'none',stroke:'currentColor',strokeWidth:1.5,strokeLinecap:'round'},h('path',{d:'M3 3l6 6M9 3L3 9'}))))),images.length<9&&h('button',{className:'v18-add',onClick:()=>{setAlbum(true);setChosen([]);setAlbumItems(Object.values(HOME_PATTERN_SURFACES).map(x=>x.image).filter(x=>typeof x==='string'&&x.startsWith('data:')).slice(0,15))}},'+'),h('input',{ref:file,type:'file',accept:'image/*',multiple:true,hidden:true,onChange:readFiles})),album&&h('div',{className:'owo-v16-album',style:{position:'absolute',inset:0,zIndex:100,background:T.bg,color:T.text1}},h('header',null,h('button',{onClick:()=>setAlbum(false)},'取消'),h('strong',null,'相册'),h('button',{disabled:!chosen.length,onClick:()=>{setImages(a=>[...a,...chosen].slice(0,9));setAlbum(false)}},'完成 '+chosen.length+'/'+(9-images.length))),h('div',{className:'owo-v16-album-grid'},albumItems.map((src,i)=>h('button',{key:i,disabled:!chosen.includes(src)&&chosen.length>=9-images.length,onClick:()=>setChosen(a=>a.includes(src)?a.filter(x=>x!==src):[...a,src])},h('img',{src}),h('span',{className:chosen.includes(src)?'selected':''},chosen.includes(src)?chosen.indexOf(src)+1:'')))),h('button',{className:'owo-v16-add',onClick:()=>file.current.click()},'从设备选择图片')),preview!==null&&h('div',{className:'v19-preview',onClick:()=>setPreview(null),onTouchStart:e=>drag.current=e.touches[0].clientX,onTouchEnd:e=>{const d=e.changedTouches[0].clientX-drag.current;if(Math.abs(d)>35){e.preventDefault();setPreview(i=>Math.max(0,Math.min(images.length-1,i+(d<0?1:-1))))}}},h('span',null,(preview+1)+' / '+images.length),h('img',{src:images[preview],alt:'图片预览'}),h('button',{onClick:()=>setPreview(null)},'×')));return h('div',{className:'v18-editor',style:{background:T.bg,color:T.text1,'--v18-border':T.hairline,'--v18-field':T.bgLight}},h(StatusBar),h('header',{className:'v34-demand-header',style:step===3?{height:'calc(var(--owo-safe-status-top) + 44px)',paddingTop:'var(--owo-safe-status-top)',paddingBottom:0}:undefined},h(BackBtn,{onClick:()=>step===1||initialJob&&step===2?onBack():setStep(step-1)}),h('strong',{style:step===3?{top:'calc(var(--owo-safe-status-top) + 22px)','--v34-title-transform':'translate(-50%,-50%)'}:undefined},step===1?'发布需求':step===2?'编辑需求':'预览'),h('span',null,'')),h('main',{style:step===3?{paddingTop:0}:undefined},step===1?h(React.Fragment,null,h('h2',{className:'v19-heading'},'你想找什么样的人或资源？'),h('div',{className:'v19-expression'},h('label',null,'需求类型 ',h('span',{style:{color:'#C66'}},'*')),h('div',{className:'v19-type-field'},type==='自定义需求'?h('input',{autoFocus:true,value:custom,maxLength:8,onChange:e=>setCustom(e.target.value),placeholder:'输入需求类型'}):null,h('select',{value:type,onChange:e=>setType(e.target.value),className:type==='自定义需求'?'v19-custom-select':''},h('option',{value:''},'请选择需求类型'),DEMAND_TYPES.map(t=>h('option',{key:t},t))),type==='自定义需求'&&h('svg',{className:'v20-custom-arrow',width:16,height:16,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:1.8,strokeLinecap:'round'},h('path',{d:'M6 9l6 6 6-6'}))),h('div',{className:'v19-brief'},h('textarea',{value:brief,maxLength:500,onChange:e=>setBrief(e.target.value),placeholder:'语音输入 / 打字输入，例如：校内 AI 社团招新，希望找到对产品、技术或运营感兴趣的同学',rows:5}),h('small',{className:'v27-count'},brief.length+'/500')),h('div',{className:'v19-voice'},h('span',null,listening?'正在聆听…':'说说你的需求'),h('button',{onClick:voice,'aria-label':'语音输入'},h('svg',{width:25,height:25,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:1.8,strokeLinecap:'round'},h('rect',{x:9,y:3,width:6,height:12,rx:3}),h('path',{d:'M5 11a7 7 0 0 0 14 0M12 18v3m-3 0h6'}))))),h('label',null,'添加图片 ',h('small',{style:{fontWeight:400,color:T.text3}},'（选填）')),photos):step===2?h(React.Fragment,null,!initialJob&&h('small',{style:{color:T.purple}},'✦ AI 已帮你整理好，可以继续修改'),photos,h('label',null,'给你的需求起个标题'),h('div',{className:'v27-field'},h('input',{value:title,maxLength:20,onChange:e=>setTitle(e.target.value.slice(0,20)),placeholder:'输入标题（最多20字）'}),h('small',{className:'v27-count'},title.length+'/20')),h('label',null,'你想找什么样的人或资源？'),h('div',{className:'v18-editbox'},h('div',{ref:editor,contentEditable:true,suppressContentEditableWarning:true,onInput:sync,onPaste:e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'));sync()},className:'v18-content'}),h('small',{className:'v27-body-count v27-count'},plain.length+'/2000'),h('div',{className:'v18-toolbar'},h('button',{onMouseDown:e=>e.preventDefault(),onClick:()=>{editor.current.focus();document.execCommand('bold');sync()}},'B'),h('button',{onMouseDown:e=>e.preventDefault(),onClick:()=>{editor.current.focus();document.execCommand('insertLineBreak');sync()}},'↵'))),h('label',null,'添加标签 · '+tags.length+'/5'),h('div',{className:'v18-tags'},tags.map(t=>h('button',{key:t,onClick:()=>setTags(tags.filter(x=>x!==t))},h('span',null,t),h('svg',{width:10,height:10,viewBox:'0 0 12 12',fill:'none',stroke:'currentColor',strokeWidth:1.4,strokeLinecap:'round'},h('path',{d:'M3 3l6 6M9 3L3 9'}))))),tags.length<5&&h('div',{className:'v18-tagadd'},h('div',{className:'v27-field'},h('input',{value:tag,onChange:e=>setTag(e.target.value),onKeyDown:e=>{if(e.key==='Enter'){e.preventDefault();addTag()}},placeholder:'如：北京、线上、长期合作',maxLength:10}),h('small',{className:'v27-count'},tag.length+'/10')),h('button',{onClick:addTag},'添加')),h('button',{className:'v35-deadline-row',onClick:()=>setDeadlineOpen(true)},h('span',null,'报名截止时间'),h('span',null,demandDeadlineLabel(deadline).replace(/截止$/,'')||'永不',h(PhosphorIcon,{name:'caret-right',size:14})))):h(V18DemandBody,{demand:finalJob(),publisher,compactPreview:true})),h('footer',null,error&&h('small',{style:{color:'#d45b5b'}},error),h('div',{className:'v22-edit-actions'},initialJob&&onDelete&&h('button',{className:'v22-delete',onClick:()=>{if(window.confirm('确定删除这条需求？'))onDelete(initialJob)}},'删除'),h(PurpleBtn,{onClick:()=>{if(step===1)generate();else if(step===2){if(title.length>30||plain.length>2000){setError('标题最多30字，正文最多2000字');return;}if(!title.trim()||!plain){setError('请填写标题和关键信息');return;}setError('');if(initialJob)onPublish(finalJob());else setStep(3)}else onPublish(finalJob())}},busy?'正在整理…':initialJob?'保存并更新':step===1?'AI 帮我整理':step===2?'预览需求':'确认发布'))),deadlineOpen&&h(V35Calendar,{value:deadline,onClose:()=>setDeadlineOpen(false),onSave:v=>{setDeadline(v);setDeadlineOpen(false)}}));}
 
 function JobPublishScreen({onBack,onPublish,publisher}) { return React.createElement(V18DemandEditor,{onBack,onPublish,publisher}); }
 const PROFILE_VISIBILITY_DEFAULT = {
@@ -97157,6 +97166,7 @@ function WeeklySelfChatScreen({
   avatar,
   reportStyle,
   initialBookOpen = false,
+  shelfDirect = false,
   onBack
 }) {
   const weekLabel = report?.week || "本周";
@@ -97171,6 +97181,8 @@ function WeeklySelfChatScreen({
   const bookEndDate = report?.endDate || "";
   const bookDateLabel = formatMEBookCoverDate(bookStartDate, bookEndDate) || report?.dateRange || "日期待生成";
   const [bookOpen, setBookOpen] = useState(!!initialBookOpen);
+  const [shelfClosing,setShelfClosing]=useState(false);
+  const closeShelfBook=()=>{if(shelfClosing)return;setShelfClosing(true);setTimeout(onBack,380);};
   const [bookPage, setBookPage] = useState(0);
   const [bookCoverOpening, setBookCoverOpening] = useState(false);
   const [bookCoverExpanded, setBookCoverExpanded] = useState(false);
@@ -97427,10 +97439,11 @@ function WeeklySelfChatScreen({
   const hasPreviewPage = previewPage >= 0 && previewPage < chapterPages.length;
   const pageFlipAngle = dragRatio * 178;
   return React.createElement("div", {
+    className: shelfDirect ? "v35-reader-only" : undefined,
     style: {
       position: "absolute",
       inset: 0,
-      background: T.bg,
+      background: shelfDirect ? "transparent" : T.bg,
       display: "flex",
       flexDirection: "column"
     }
@@ -97476,6 +97489,7 @@ function WeeklySelfChatScreen({
       fontWeight: 600
     }
   }, weekLabel + " \xB7 \u548C\u8FD9\u5468\u7684\u81EA\u5DF1\u804A\u804A"))), bookOpen && React.createElement("div", {
+    className: shelfDirect ? "v34-reader "+(shelfClosing?"v34-closing":"") : undefined,
     style: {
       position: "absolute",
       inset: 0,
@@ -97551,8 +97565,8 @@ function WeeklySelfChatScreen({
       display: "none"
     }
   }, bookUserName, " · ", bookDateLabel), React.createElement("button", {
-    "aria-label": "关闭阅读",
-    onClick: () => setBookOpen(false),
+    "aria-label": "返回",
+    onClick: () => shelfDirect ? closeShelfBook() : setBookOpen(false),
     style: {
       width: 34,
       height: 34,
@@ -97566,7 +97580,7 @@ function WeeklySelfChatScreen({
       flexShrink: 0,
       boxShadow: T._theme === "dark" ? "0 8px 20px rgba(0,0,0,.18)" : "0 8px 22px rgba(42,36,48,.08)"
     }
-  }, "\xD7")), React.createElement("div", {
+  }, React.createElement(PhosphorIcon,{name:"caret-left",size:22}))), React.createElement("div", {
     onPointerDown: handleBookPointerDown,
     onPointerMove: handleBookPointerMove,
     onPointerUp: handleBookPointerUp,
@@ -98351,7 +98365,7 @@ function NoteDetailScreen({
     d: "M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z",
     stroke: T.text3,
     strokeWidth: "1.5"
-  })), item.likes > 999 ? `${(item.likes / 1000).toFixed(1)}k` : item.likes || 0), item.comments != null && React.createElement("span", {
+  })), item.likes > 999 ? `${(item.likes / 1000).toFixed(1)}k` : item.likes > 0 ? item.likes : null), item.comments != null && React.createElement("span", {
     style: {
       display: "flex",
       alignItems: "center",
@@ -98400,7 +98414,7 @@ function NoteDetailScreen({
     React.createElement("section", { className: "owo-archive-note-comments-sheet", role: "dialog", "aria-modal": "true", "aria-label": "笔记评论", onClick: event => event.stopPropagation() },
       React.createElement("header", null, React.createElement("strong", null, "评论"), React.createElement("button", { onClick: () => setCommentsOpen(false), "aria-label": "关闭评论" }, "×")),
       React.createElement("div", { className: "owo-archive-note-comments-list" }, localComments.length ? localComments.map((entry, index) => React.createElement("div", { key: index }, entry.text && React.createElement("p", null, entry.text), React.createElement(CommentImage, { src: entry.image }))) : React.createElement("p", null, "历史评论暂未接入原型，可先写下你的想法")),
-      React.createElement("div", { className: "owo-archive-note-comments-compose", style: { position: "relative" } }, archiveMentions.picker, React.createElement("input", { ref: archiveCommentImageRef, type: "file", accept: "image/jpeg,image/png,image/webp,image/gif", style: { display: "none" }, onChange: event => { readCommentImage(event.target.files?.[0], setArchiveCommentImage, setArchiveCommentError); event.target.value = ""; } }), archiveCommentImage && React.createElement("div", { className: "owo-archive-note-image-preview" }, React.createElement(CommentImage, { src: archiveCommentImage }), React.createElement("button", { type: "button", onClick: () => setArchiveCommentImage(""), "aria-label": "移除评论图片" }, "×")), archiveCommentError && React.createElement("span", { role: "alert", style: { width: "100%", color: "#d56b75", fontSize: 11 } }, archiveCommentError), owoCommentField("input", { ref: archiveCommentRef, value: commentDraft, onChange: archiveMentions.update, onClick: archiveMentions.update, onKeyDown: event => { if (!archiveMentions.keyDown(event) && event.key === "Enter" && !event.nativeEvent?.isComposing) submitArchiveComment(); }, placeholder: "写下你的想法…" }), React.createElement(OwoCommentAction, { kind:"image", onClick:()=>archiveCommentImageRef.current?.click() }), React.createElement(OwoCommentAction, { kind:"send", disabled:!commentDraft.trim() && !archiveCommentImage, onClick:submitArchiveComment }))
+      React.createElement("div", { className: "owo-archive-note-comments-compose", style: { position: "relative" } }, archiveMentions.picker, React.createElement("input", { ref: archiveCommentImageRef, type: "file", accept: "image/jpeg,image/png,image/webp,image/gif", style: { display: "none" }, onChange: event => { readCommentImage(event.target.files?.[0], setArchiveCommentImage, setArchiveCommentError); event.target.value = ""; } }), archiveCommentImage && React.createElement("div", { className: "owo-archive-note-image-preview" }, React.createElement(V31CommentDraft,{src:archiveCommentImage,onRemove:()=>{setArchiveCommentImage("");setArchiveCommentError("");}})), archiveCommentError && React.createElement("span", { role: "alert", style: { width: "100%", color: "#d56b75", fontSize: 11 } }, archiveCommentError), owoCommentField("input", { ref: archiveCommentRef, value: commentDraft, onChange: archiveMentions.update, onClick: archiveMentions.update, onKeyDown: event => { if (!archiveMentions.keyDown(event) && event.key === "Enter" && !event.nativeEvent?.isComposing) submitArchiveComment(); }, placeholder: "写下你的想法…" }), React.createElement(OwoCommentAction, { kind:"image", onClick:()=>archiveCommentImageRef.current?.click() }), React.createElement(OwoCommentAction, { kind:"send", disabled:!commentDraft.trim() && !archiveCommentImage, onClick:submitArchiveComment }))
     )
   ));
 }
@@ -98658,14 +98672,14 @@ function ProfilePostDetailScreen({
     ref: commentsRef,
     style: {
       height: 1,
-      background: "rgba(0,0,0,.06)",
+      background: T.hairline,
       margin: "34px 0 18px"
     }
   }), React.createElement("div", {
     style: {
       fontSize: 13,
       fontWeight: 800,
-      color: "#1A1A1A",
+      color: T.text1,
       marginBottom: 16
     }
   }, "\u8BC4\u8BBA ", commentTotal), orderedComments.map(c => React.createElement("div", {
@@ -98703,7 +98717,7 @@ function ProfilePostDetailScreen({
     style: {
       fontSize: 12,
       fontWeight: 700,
-      color: "#1A1A1A"
+      color: T.text1
     }
   }, owoCommentIdentity(c, mentionContacts.selfName || profileName).name), c.id === pinnedCommentId && React.createElement("span", {
     style: {
@@ -98714,12 +98728,12 @@ function ProfilePostDetailScreen({
   }, "\u7F6E\u9876"), React.createElement("span", {
     style: {
       fontSize: 12,
-      color: "#9A9590"
+      color: T.text3
     }
   }, "")), React.createElement("div", {
     style: {
       fontSize: 14,
-      color: "#333333",
+      color: T.text2,
       lineHeight: 1.7,
       marginBottom: 7
     }
@@ -98739,7 +98753,7 @@ function ProfilePostDetailScreen({
       border: "none",
       cursor: "pointer",
       fontSize: 12,
-      color: "#9A9590",
+      color: T.text3,
       padding: 0
     }
   }, "\u56DE\u590D"), React.createElement("div", {
@@ -98769,12 +98783,12 @@ function ProfilePostDetailScreen({
     viewBox: "0 0 24 24"
   }, React.createElement("path", {
     d: "M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z",
-    stroke: c.liked ? T.purple : "#9A9590",
+    stroke: c.liked ? T.purple : T.text3,
     strokeWidth: "1.5"
   })), React.createElement("span", {
     style: {
       fontSize: 12,
-      color: c.liked ? T.purple : "#9A9590"
+      color: c.liked ? T.purple : T.text3
     }
   }, c.likes>0?c.likes:null))))), commentActionMenu === c.id && React.createElement("div", {
     onClick: e => e.stopPropagation(),
@@ -98785,7 +98799,7 @@ function ProfilePostDetailScreen({
       zIndex: 90,
       minWidth: 126,
       background: T.bgCard,
-      border: "1px solid rgba(0,0,0,.06)",
+      border: `1px solid ${T.hairline}`,
       borderRadius: 14,
       boxShadow: T.shadowMd,
       overflow: "hidden"
@@ -98797,7 +98811,7 @@ function ProfilePostDetailScreen({
       padding: "11px 14px",
       background: "none",
       border: "none",
-      borderBottom: "1px solid rgba(0,0,0,.06)",
+      borderBottom: `1px solid ${T.hairline}`,
       fontSize: 13,
       color: T.text1,
       fontWeight: 700,
@@ -98842,7 +98856,7 @@ function ProfilePostDetailScreen({
     style: {
       fontSize: 12,
       fontWeight: 700,
-      color: "#1A1A1A"
+      color: T.text1
     }
   }, owoCommentIdentity(r, mentionContacts.selfName || profileName).name), React.createElement("span", {
     style: {
@@ -98852,7 +98866,7 @@ function ProfilePostDetailScreen({
   }, formatChatTime(r.createdAt ?? r.sentAt ?? r.time))), React.createElement("div", {
     style: {
       fontSize: 13,
-      color: "#333333",
+      color: T.text2,
       lineHeight: 1.7,
       marginBottom: 5
     }
@@ -98877,7 +98891,7 @@ function ProfilePostDetailScreen({
       border: "none",
       cursor: "pointer",
       fontSize: 12,
-      color: "#9A9590",
+      color: T.text3,
       padding: 0
     }
   }, "\u56DE\u590D"), React.createElement("button", {
@@ -98898,12 +98912,12 @@ function ProfilePostDetailScreen({
     viewBox: "0 0 24 24"
   }, React.createElement("path", {
     d: "M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z",
-    stroke: r.liked ? T.purple : "#9A9590",
+    stroke: r.liked ? T.purple : T.text3,
     strokeWidth: "1.5"
   })), React.createElement("span", {
     style: {
       fontSize: 11,
-      color: r.liked ? T.purple : "#9A9590"
+      color: r.liked ? T.purple : T.text3
     }
   }, r.likes>0?r.likes:null))))))))), React.createElement("div", { className: "owo-profile-note-actions owo-note-social-row",
     style: {
@@ -98922,13 +98936,13 @@ function ProfilePostDetailScreen({
       alignItems: "center",
       gap: 4
     }
-  }, React.createElement("input", { ref: profileCommentImageRef, type: "file", accept: "image/jpeg,image/png,image/webp,image/gif", style: { display: "none" }, onChange: event => { readCommentImage(event.target.files?.[0], src => { setProfileCommentImage(src); setComposing(true); }, setProfileCommentImageError); event.target.value = ""; } }), composing && profileCommentImage && React.createElement("div", { style: { position: "absolute", left: 0, bottom: "calc(100% + 8px)", padding: 10, borderRadius: 14, background: T.bgCard, boxShadow: T.shadowCard } }, React.createElement(CommentImage, { src: profileCommentImage }), React.createElement("button", { type: "button", onClick: () => setProfileCommentImage(""), "aria-label": "移除评论图片", style: { position: "absolute", right: 3, top: 3, border: 0, borderRadius: "50%", background: T.bgSoft, color: T.text1 } }, "×")), composing && profileCommentImageError && React.createElement("span", { role: "alert", style: { position: "absolute", left: 0, bottom: "calc(100% + 8px)", padding: 8, borderRadius: 8, background: T.bgCard, color: "#d56b75", fontSize: 11 } }, profileCommentImageError), composing ? React.createElement(React.Fragment, null, profileMentions.picker, owoCommentField("input", {
+  }, React.createElement("input", { ref: profileCommentImageRef, type: "file", accept: "image/jpeg,image/png,image/webp,image/gif", style: { display: "none" }, onChange: event => { readCommentImage(event.target.files?.[0], src => { setProfileCommentImage(src); setComposing(true); }, setProfileCommentImageError); event.target.value = ""; } }), profileCommentImage && React.createElement(V31CommentDraft,{src:profileCommentImage,onRemove:()=>{setProfileCommentImage("");setProfileCommentImageError("");}}), composing && profileCommentImageError && React.createElement("span", { role: "alert", style: { position: "absolute", left: 0, bottom: "calc(100% + 8px)", padding: 8, borderRadius: 8, background: T.bgCard, color: "#d56b75", fontSize: 11 } }, profileCommentImageError), composing ? React.createElement(React.Fragment, null, profileMentions.picker, owoCommentField("input", {
     ref: inputRef,
     value: commentVal,
     onChange: profileMentions.update,
     onClick: profileMentions.update,
     onKeyDown: e => { if (!profileMentions.keyDown(e) && e.key === "Enter" && !e.nativeEvent?.isComposing) submit(); },
-    onBlur: () => setComposing(false),
+    onBlur: () => { if (!profileCommentImage && !commentVal.trim() && !replyTarget) setComposing(false); },
     placeholder: replyTarget ? `回复 ${replyTarget.userName}…` : "说点什么…",
     style: {
       flex: 1,
@@ -98937,7 +98951,7 @@ function ProfilePostDetailScreen({
       outline: "none",
       background: "none",
       fontSize: 14,
-      color: "#1A1A1A"
+      color: T.text1
     }
   }), React.createElement(OwoCommentAction, { kind:"image", onMouseDown:event=>event.preventDefault(), onClick: () => profileCommentImageRef.current?.click() }), React.createElement(OwoCommentAction, { kind:"send", onMouseDown:e=>e.preventDefault(), onClick:submit })) : React.createElement(React.Fragment, null, React.createElement(OwoNoteCommentField,{
     ownerOnly:mine,
@@ -98959,10 +98973,10 @@ function ProfilePostDetailScreen({
   }, React.createElement(AnimatedLikeIcon, { liked, size: 21, color: T.purple, inactiveColor: T.text3, weight: "medium" }), React.createElement("span", {
     style: {
       fontSize: 11,
-      color: liked ? T.purple : "#9A9590",
+      color: liked ? T.purple : T.text3,
       fontWeight: 400
     }
-  }, fmt((p.likes || 128) + (liked ? 1 : 0)))), React.createElement("button", {
+  }, ((p.likes ?? 0)+(liked?1:0))>0?fmt((p.likes ?? 0)+(liked?1:0)):null)), React.createElement("button", {
     onClick: () => {
       setReplyTarget(null);
       setComposing(true);
@@ -98986,7 +99000,7 @@ function ProfilePostDetailScreen({
       color: T.text3,
       fontWeight: 400
     }
-  }, commentTotal)), React.createElement("button", {
+  }, commentTotal>0?commentTotal:null)), React.createElement("button", {
     onClick: () => setSaved(v => !v),
     "aria-label": saved ? "取消收藏" : "收藏",
     "aria-pressed": saved,
@@ -99002,10 +99016,10 @@ function ProfilePostDetailScreen({
   }, React.createElement(BookmarkToggleIcon, { saved, size: 19, color: T.purple, inactiveColor: T.text3 }), React.createElement("span", {
     style: {
       fontSize: 11,
-      color: saved ? T.purple : "#9A9590",
+      color: saved ? T.purple : T.text3,
       fontWeight: 400
     }
-  }, fmt(Math.floor((p.likes || 128) * .4) + (saved ? 1 : 0)))))), pinConfirm && React.createElement("div", {
+  }, (Math.floor((p.likes ?? 0)*.4)+(saved?1:0))>0?fmt(Math.floor((p.likes ?? 0)*.4)+(saved?1:0)):null)))), pinConfirm && React.createElement("div", {
     style: {
       position: "absolute",
       inset: 0,
@@ -99497,6 +99511,7 @@ const OWO_WEEKLY_UNREAD = {
 function AvatarBrainScreen({ entry, onClose, profileName, profileGender, weeklyUnreadMap, setWeeklyUnreadMap, setExpertiseItems }) {
   const profile = { name: profileName, gender: profileGender };
   const rootRef = useRef(null);
+  const shelfPosition=useRef(null);
   const [brainTab, setBrainTab] = useState("人生图书馆");
   const [libraryReviewVariant, setLibraryReviewVariant] = useState("A");
   useEffect(()=>{const fn=e=>setLibraryReviewVariant(e.detail);window.addEventListener("owo:v28-library-variant",fn);return()=>window.removeEventListener("owo:v28-library-variant",fn);},[]);
@@ -99660,7 +99675,8 @@ function AvatarBrainScreen({ entry, onClose, profileName, profileGender, weeklyU
     coverColor: "#A99BB6"
   }];
   const weeklyUnreadTotal = Object.values(weeklyUnreadMap).reduce((sum, n) => sum + (Number(n) || 0), 0);
-  const openWeeklyReport = r => {
+  const openWeeklyReport = (r, shelfDirect=false) => {
+    if(shelfDirect){const root=rootRef.current; shelfPosition.current={top:root?.querySelector(".owo-avatar-brain-content")?.scrollTop||0, left:[...root.querySelectorAll(".v33-gallery-shelf")].map(el=>el.scrollLeft)};}
     setWeeklyUnreadMap(prev => ({
       ...prev,
       [r.week]: 0
@@ -99669,7 +99685,7 @@ function AvatarBrainScreen({ entry, onClose, profileName, profileGender, weeklyU
       type: "weeklySelfChat",
       report: r,
       reportStyle: getWeeklyReportStyle(r.styleId),
-      initialBookOpen: false
+      initialBookOpen: true, shelfDirect
     });
   };
   React.useLayoutEffect(() => {
@@ -99684,6 +99700,7 @@ function AvatarBrainScreen({ entry, onClose, profileName, profileGender, weeklyU
   }, [entry]);
   React.useLayoutEffect(() => {
     if (entry) rootRef.current?.focus({ preventScroll: true });
+    if(!subPage && shelfPosition.current){const pos=shelfPosition.current;const root=rootRef.current;const content=root?.querySelector(".owo-avatar-brain-content");if(content)content.scrollTop=pos.top;root?.querySelectorAll(".v33-gallery-shelf").forEach((el,i)=>el.scrollLeft=pos.left[i]||0);shelfPosition.current=null;}
   }, [entry, subPage]);
   if (!entry) return null;
   const detail = (() => {
@@ -99692,7 +99709,7 @@ function AvatarBrainScreen({ entry, onClose, profileName, profileGender, weeklyU
     profile: profile,
     avatar: OWO_PROFILE_AVATAR,
     reportStyle: subPage.reportStyle,
-    initialBookOpen: subPage.initialBookOpen,
+    initialBookOpen: subPage.initialBookOpen, shelfDirect: subPage.shelfDirect,
     onBack: () => setSubPage(null)
   });
   if (subPage === "knowledgeTrain") {
@@ -99719,8 +99736,8 @@ function AvatarBrainScreen({ entry, onClose, profileName, profileGender, weeklyU
   }
     return null;
   })();
-  return React.createElement("section", { className: "owo-avatar-brain-page", "aria-label": brainTab === "知识" ? "分身训练" : "人生章节", tabIndex: -1, ref: rootRef },
-    detail || React.createElement(React.Fragment, null,
+  return React.createElement("section", { className: "owo-avatar-brain-page" + (brainTab === "人生图书馆" ? " v34-library" : ""), "aria-label": brainTab === "知识" ? "分身训练" : "人生章节", tabIndex: -1, ref: rootRef },
+    (detail && !subPage?.shelfDirect) || React.createElement(React.Fragment, null,
       React.createElement(StatusBar, { dark: T._theme === "dark" }),
       React.createElement("header", { className: "owo-avatar-brain-header" },
         React.createElement("button", { type: "button", className: "owo-avatar-brain-button", onClick: onClose, "aria-label": "返回分身聊天" },
@@ -99890,6 +99907,7 @@ function AvatarBrainScreen({ entry, onClose, profileName, profileGender, weeklyU
       right: -13
     }
   }))))), brainTab === "人生图书馆" && React.createElement(React.Fragment, null, React.createElement("div", {
+    className: "v33-hidden-library-controls",
     style: {
       fontSize: 11,
       color: T.text2,
@@ -99901,6 +99919,7 @@ function AvatarBrainScreen({ entry, onClose, profileName, profileGender, weeklyU
       gap: 8
     }
   }, React.createElement("button", {
+      className: "v32-hide-style-entry",
       onClick: () => {
         setWeeklyReportDraftStyleId(weeklyReportStyleId);
         setShowWeeklyStyleSheet(true);
@@ -99965,8 +99984,8 @@ function AvatarBrainScreen({ entry, onClose, profileName, profileGender, weeklyU
   }, React.createElement("section", {
     style: {
       margin: "0 0 8px",
-      width: "calc(100% + 24px)",
-      marginLeft: -12,
+      width: "calc(100% + 32px)",
+      marginLeft: -16,
       overflow: "hidden",
       background: "transparent"
     }
@@ -99997,9 +100016,9 @@ function AvatarBrainScreen({ entry, onClose, profileName, profileGender, weeklyU
   })), React.createElement("div", {
     style: {
       padding: "12px 8px 12px",
-      background: T._theme === "dark" ? "rgba(255,255,255,.035)" : "#FFFFFF",
-      borderRadius: "26px 26px 0 0",
-      boxShadow: T._theme === "dark" ? "0 -1px rgba(255,255,255,.06)" : "0 -6px 22px rgba(73,55,112,.06)"
+      background: T._theme === "dark" ? T.bg : "#FFFFFF",
+      borderRadius: 0,
+      boxShadow: "none"
     }
   }, ["2026.3", "2026.2"].map((monthKey, shelfIndex) => React.createElement("section", {
     key: monthKey,
@@ -100014,16 +100033,18 @@ function AvatarBrainScreen({ entry, onClose, profileName, profileGender, weeklyU
       margin: "0 7px 11px"
     }
   }, monthKey), React.createElement("div", {
+    className: "v33-gallery-shelf",
     style: {
       display: "flex",
       alignItems: "flex-end",
       justifyContent: "flex-start",
       gap: 10,
       padding: "4px 8px 16px",
-      minHeight: 130,
-      background: T._theme === "dark" ? "rgba(255,255,255,.01)" : "#FFFFFF",
-      borderBottom: T._theme === "dark" ? "7px solid #70665C" : "7px solid #D7B791",
-      boxShadow: T._theme === "dark" ? "0 4px 0 #403B35, 0 8px 12px rgba(0,0,0,.12)" : "0 4px 0 #EDD9C3, 0 8px 12px rgba(111,78,47,.13)",
+      minHeight: 142,
+      background: "transparent",
+      borderBottom: "none",
+      boxShadow: "none",
+      position: "relative",
       overflowX: "auto",
       overscrollBehaviorX: "contain",
       WebkitOverflowScrolling: "touch",
@@ -100033,7 +100054,7 @@ function AvatarBrainScreen({ entry, onClose, profileName, profileGender, weeklyU
   }, weeklyReports.filter(report => report.week.indexOf(monthKey) === 0).sort((a, b) => ["第五周", "第四周", "第三周", "第二周", "第一周"].findIndex(label => a.week.endsWith(label)) - ["第五周", "第四周", "第三周", "第二周", "第一周"].findIndex(label => b.week.endsWith(label))).map((r, bookIndex) => React.createElement("button", {
     key: r.week,
     "aria-label": "打开" + r.week + "人生章节",
-    onClick: () => openWeeklyReport(r),
+    onClick: () => openWeeklyReport(r,true),
     style: {
       flex: "0 0 calc((100% - 30px) / 4)",
       width: "calc((100% - 30px) / 4)",
@@ -100064,21 +100085,7 @@ function AvatarBrainScreen({ entry, onClose, profileName, profileGender, weeklyU
     avatarBg: "d1d4f9",
     coverColor: r.coverColor,
     coverDateLabel: r.week
-  }), React.createElement("span", {
-    style: {
-      position: "absolute",
-      left: 4,
-      right: 4,
-      bottom: 4,
-      padding: "3px 2px",
-      borderRadius: 4,
-      background: "rgba(0,0,0,.58)",
-      color: "#fff",
-      fontSize: 8,
-      lineHeight: 1.2,
-      textAlign: "center"
-    }
-  }, "创建：", formatConversationListTime(r.createdAt)), (weeklyUnreadMap[r.week] || 0) > 0 && React.createElement("span", {
+  }), (weeklyUnreadMap[r.week] || 0) > 0 && React.createElement("span", {
     "aria-label": "未读",
     style: {
       position: "absolute",
@@ -100560,7 +100567,7 @@ function AvatarBrainScreen({ entry, onClose, profileName, profileGender, weeklyU
       color: T.text3,
       fontSize: 13
     }
-  }, "\u8FD8\u6CA1\u6709\u77E5\u8BC6\uFF0C\u70B9\u51FB\u53F3\u4E0A\u89D2\u521B\u5EFA\u4E00\u4E2A"))))));
+  }, "\u8FD8\u6CA1\u6709\u77E5\u8BC6\uFF0C\u70B9\u51FB\u53F3\u4E0A\u89D2\u521B\u5EFA\u4E00\u4E2A"))))), subPage?.shelfDirect && React.createElement("div",{className:"v35-book-layer"},detail));
 }
 function ProfileScreen({
   profileMetrics,
@@ -106676,5 +106683,39 @@ mountRequestedPrototypeEnhancements();
 <style id="owo-v14-devnotes">#__owoDevReqNotes{position:fixed;z-index:99990;box-sizing:border-box;padding:16px;border:1px solid #dedde5;border-radius:12px;background:var(--owo-color-card,#fff);color:var(--owo-color-text-primary,#25252b);font:13px/1.55 system-ui,sans-serif;max-height:calc(100vh - 82px);overflow:auto}#__owoDevReqNotes[hidden],#__owoDevReqNotes [hidden]{display:none!important}#__owoDevReqNotes header{display:flex;align-items:center;justify-content:space-between;gap:8px}#__owoDevReqNotes strong{font-size:14px}#__owoDevReqNotes small{display:block;font-size:11px;opacity:.7;margin-top:8px}#__owoDevReqNotes p{margin:9px 0}#__owoDevReqNotes button{font:inherit;font-size:12px;border:1px solid #9f97eb;border-radius:7px;padding:5px 8px;background:transparent;color:inherit;cursor:pointer}#__owoDevReqNotes .owo-devreq-actions{display:flex;gap:6px;flex-wrap:wrap}</style>
 <script>(()=>{const panel=document.createElement('aside');panel.id='__owoDevReqNotes';panel.className='owo-devreq-panel';panel.hidden=true;panel.innerHTML=`<header><strong>01 · 社交数据 +1</strong><button type="button" data-collapse aria-expanded="true">收起</button></header><div data-body><small>研发标注 / 非 App 界面</small><p><b>触发：</b>粉丝、获赞与收藏新增时显示 +1，连续新增累计 +N。减少静默更新，不显示 -1。</p><p><b>确认：</b>增量保留在数字右侧，点击对应数据后合入总数；再次点击进入列表。已消费增量不重复提醒。</p><p><b>样式：</b>纯文字，无气囊；14px / 800，间距 4px；千级增量 11px / 3px。沿用主题色，背景图使用浅紫。</p><p><b>粉丝动效：</b>延迟 100ms，300ms 淡入、上移回弹；点击确认后数字滚动 400ms，增量上浮淡出 600ms，确认状态 1900ms。</p><p><b>获赞与收藏：</b>200ms 淡入上移，点击确认后切换总数，确认状态 1660ms。</p><p><b>研发约束：</b>不挤压相邻数据；事件去重、已读状态需持久化；关闭动效时直接更新。</p><div class="owo-devreq-actions"><button data-step="1">模拟 +1</button><button data-step="5">模拟 +5</button><button data-step="-1">模拟 -1</button></div><small>测试粉丝增量；点击手机内粉丝数字确认。仅本地演示。</small></div>`;document.body.append(panel);let collapsed=false;panel.querySelector('[data-collapse]').onclick=e=>{collapsed=!collapsed;panel.querySelector('[data-body]').hidden=collapsed;e.target.textContent=collapsed?'展开':'收起';e.target.setAttribute('aria-expanded',String(!collapsed));};let seq=0;panel.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{const n=Number(b.dataset.step);if(n>0){for(let i=0;i<n;i++)window.dispatchEvent(new Event('owo:preview-follower-growth'));}else{const m=owoFollowerStore.read();window.dispatchEvent(new CustomEvent('owo:follower-event',{detail:{id:'v14-demo-'+Date.now()+'-'+(++seq),kind:'unfollow',total:Math.max(0,m.total-1)}}));}});function position(){const row=document.querySelector('.owo-profile-home:not(.owo-visitor-profile) .owo-profile-stat-row');const phone=row?.closest('.owo-phone-device');if(!row||!phone||document.documentElement.dataset.owoHostMode!=='preview'){panel.hidden=true;return;}const r=row.getBoundingClientRect(),p=phone.getBoundingClientRect();const x=p.right+24;panel.hidden=window.innerWidth-x<240||r.bottom<p.top||r.top>p.bottom; if(panel.hidden)return;panel.style.left=x+'px';panel.style.width=Math.min(290,window.innerWidth-x-12)+'px';panel.style.top=Math.max(70,Math.min(r.top,window.innerHeight-panel.offsetHeight-12))+'px';}setInterval(position,200);window.addEventListener('resize',position);document.addEventListener('scroll',position,true);position();})();
 </script>
-<div style="max-width:900px;margin:24px auto;padding:16px;font:14px/1.7 sans-serif;color:#777">V19 开发说明：需求卡片统一类型、城市、报名人数及公开头像。城市由最终需求内容提取，缺失隐藏；报名人数及头像由同一报名接口返回，禁止模拟真实用户头像。相册剩余名额实时限制；设备文件仅作为相册候选。保留管理与报名状态操作。原型 AI 为本地模拟，生产需接入服务。</div><div style="position:fixed;right:12px;top:92px;z-index:99991;font:12px sans-serif;display:flex;gap:4px"><button onclick="window.dispatchEvent(new CustomEvent('owo:v28-library-variant',{detail:'A'}))">图书馆 A</button><button onclick="window.dispatchEvent(new CustomEvent('owo:v28-library-variant',{detail:'B'}))">图书馆 B</button></div></body>
+<div style="max-width:900px;margin:24px auto;padding:16px;font:14px/1.7 sans-serif;color:#777">V19 开发说明：需求卡片统一类型、城市、报名人数及公开头像。城市由最终需求内容提取，缺失隐藏；报名人数及头像由同一报名接口返回，禁止模拟真实用户头像。相册剩余名额实时限制；设备文件仅作为相册候选。保留管理与报名状态操作。原型 AI 为本地模拟，生产需接入服务。</div>
+<style id="owo-v32-final-polish">
+/* V32: refined horizontal art-gallery bookshelf and generated demand covers */
+.owo-avatar-brain-content .v32-hide-style-entry{display:none!important}
+.owo-avatar-brain-content .v28-library-review{display:none!important}
+.owo-avatar-brain-content .v32-gallery-shelf{position:relative!important;overflow-x:auto!important;overflow-y:visible!important;padding:8px 8px 25px!important;min-height:142px!important;border:0!important;background:transparent!important;box-shadow:none!important;scrollbar-width:none!important}
+.owo-avatar-brain-content .v32-gallery-shelf::-webkit-scrollbar{display:none}
+.owo-avatar-brain-content .v32-gallery-shelf>button{position:relative;z-index:1}
+.owo-avatar-brain-content .v32-gallery-shelf:after{content:"";position:absolute;left:7px;right:7px;bottom:14px;height:9px;z-index:0;border-radius:2px;background:linear-gradient(180deg,#F5F3EF 0%,#E8E4DC 48%,#D8D2C8 100%);border-top:1px solid rgba(255,255,255,.95);box-shadow:0 3px 7px rgba(62,55,45,.10),0 1px 0 rgba(176,166,151,.22);pointer-events:none}
+.owo-avatar-brain-content .v32-gallery-shelf:before{content:"";position:absolute;left:10px;right:10px;bottom:10px;height:3px;z-index:0;border-radius:0 0 2px 2px;background:linear-gradient(90deg,rgba(193,180,159,.15),rgba(255,255,255,.8),rgba(193,180,159,.15));pointer-events:none}
+:root[data-owo-theme="dark"] .owo-avatar-brain-content .v32-gallery-shelf:after{background:linear-gradient(180deg,#514D58 0%,#3B3842 55%,#292730 100%);border-top-color:rgba(255,255,255,.13);box-shadow:0 3px 9px rgba(0,0,0,.32),0 1px 0 rgba(255,255,255,.05)}
+.owo-avatar-brain-content .v32-auto-cover{box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:space-between!important;padding:15px 12px 13px!important;position:relative!important;isolation:isolate;overflow:hidden!important;border:1px solid rgba(255,255,255,.48)!important;box-shadow:inset 1px 0 rgba(255,255,255,.5),inset -2px 0 rgba(0,0,0,.045)!important}
+.v32-auto-cover:before{content:"";position:absolute;inset:0;background:var(--v32-pattern);z-index:-1}
+.v32-auto-cover .v32-cover-kicker{font-size:8px!important;letter-spacing:1.1px!important;font-weight:800!important;opacity:.66;line-height:1.2}
+.v32-auto-cover strong{display:-webkit-box!important;-webkit-line-clamp:5!important;-webkit-box-orient:vertical!important;overflow:hidden!important;width:100%;font-size:clamp(14px,4.3vw,21px)!important;line-height:1.25!important;letter-spacing:-.35px!important;font-weight:850!important;overflow-wrap:anywhere}
+.v32-auto-cover .v32-cover-mark{width:25px;height:3px;border-radius:3px;background:var(--v32-accent);opacity:.8}
+:root[data-owo-theme="dark"] .owo-archive-note-comments-sheet{background:var(--owo-color-card)!important;color:var(--owo-color-text-primary)!important}
+:root[data-owo-theme="dark"] .owo-archive-note-comments-sheet header,:root[data-owo-theme="dark"] .owo-archive-note-comments-list,:root[data-owo-theme="dark"] .owo-archive-note-comments-list p{color:var(--owo-color-text-primary)!important}
+:root[data-owo-theme="dark"] .owo-archive-note-comments-list small,:root[data-owo-theme="dark"] .owo-archive-note-comments-list time,:root[data-owo-theme="dark"] .owo-archive-note-comments-list .comment-time{color:var(--owo-color-text-tertiary)!important}
+:root[data-owo-theme="dark"] .owo-archive-note-comments-compose{background:var(--owo-color-card)!important;color:var(--owo-color-text-primary)!important}
+:root[data-owo-theme="dark"] .owo-archive-note-comments-compose input,:root[data-owo-theme="dark"] .owo-archive-note-comments-compose textarea{color:var(--owo-color-text-primary)!important}
+:root[data-owo-theme="dark"] .owo-archive-note-comments-compose input::placeholder,:root[data-owo-theme="dark"] .owo-archive-note-comments-compose textarea::placeholder{color:var(--owo-color-text-tertiary)!important}
+@media(prefers-color-scheme:dark){:root[data-owo-theme="system"] .owo-archive-note-comments-sheet,:root[data-owo-theme="system"] .owo-archive-note-comments-compose{background:var(--owo-color-card)!important;color:var(--owo-color-text-primary)!important}:root[data-owo-theme="system"] .owo-archive-note-comments-list,:root[data-owo-theme="system"] .owo-archive-note-comments-list p{color:var(--owo-color-text-primary)!important}}
+</style>
+<style id="owo-v33">.v33-hidden-library-controls{display:none!important}.v33-gallery-shelf{box-sizing:border-box;min-height:0!important;padding:8px 8px 0!important;border-bottom:8px solid #dedbd5!important;box-shadow:0 4px 7px rgba(0,0,0,.12),inset 0 -1px #fff!important;align-items:flex-end!important;overflow-x:auto!important;scrollbar-width:none}.v33-gallery-shelf::-webkit-scrollbar{display:none}:root[data-owo-theme=dark] .v33-gallery-shelf{border-bottom-color:#514d58!important}.v33-template-gallery{width:100%;aspect-ratio:3/4;margin-bottom:14px;overflow:hidden;border-radius:8px}.v33-template-gallery .v32-auto-cover{width:100%!important;height:100%!important;aspect-ratio:auto!important;display:flex!important;flex-direction:column;justify-content:center;gap:10px;padding:24px!important}.v33-template-gallery .v32-auto-cover strong{font-size:26px!important}.v31-cover-label,.v31-feed-cover[data-photo=true] .v31-cover-label{background:#666!important;color:#fff!important}.v31-cover-label .v23-meta,.v31-cover-label .v23-meta span{color:#fff!important}.v33-profile-share-card{display:flex;gap:10px;align-items:center;padding:12px;color:var(--owo-color-text-primary)}.v33-profile-share-card p{margin:4px 0;font-size:12px}.v33-profile-share-card small{font-size:10px;color:var(--owo-color-text-tertiary)}.owo-note-social-row>button>span:empty,.owo-profile-note-actions>button>span:empty{display:none!important}</style>
+<style id="owo-v34">
+.v18-editor>header.v34-demand-header{position:relative!important;display:grid!important;grid-template-columns:44px minmax(0,1fr) 44px!important;align-items:center!important;box-sizing:border-box!important;padding-left:12px!important;padding-right:12px!important}.v34-demand-header>strong{position:absolute!important;left:50%!important;transform:var(--v34-title-transform,translateX(-50%))!important;margin:0!important;font-size:16px!important;font-weight:600!important;white-space:nowrap}.v31-cover-label,.v31-feed-cover[data-photo=true] .v31-cover-label{background:rgba(65,65,65,.55)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:white!important}.v34-library .owo-avatar-brain-header{position:absolute!important;top:0;left:0;right:0;z-index:90;background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(255,255,255,.55),transparent)!important;padding-bottom:12px!important;color:#222}.v34-library .owo-avatar-brain-header button,.v34-library .v29-brain-title{color:#222!important}.v34-library .owo-avatar-brain-content{padding-top:0!important;background:var(--owo-color-bg-app)!important}.v34-library .owo-avatar-brain-content img[alt="鸥我人生图书馆"]{object-fit:cover!important;object-position:center!important}.v34-library .owo-avatar-brain-content div:has(>img[alt="鸥我人生图书馆"]){aspect-ratio:1.45!important}.v34-library .v33-gallery-shelf{border-bottom:7px solid transparent!important;border-image:linear-gradient(180deg,#e2cdb0,#b79a76 50%,#c4a583 70%,#a98b68) 1!important;box-shadow:0 5px 6px -4px #72583d66!important;padding-bottom:0!important}.v34-library .v33-gallery-shelf>button{margin-bottom:0!important}.v34-reader{animation:v34open .38s ease both}.v34-reader.v34-closing{animation:v34close .38s ease both;pointer-events:none!important}@keyframes v34open{from{opacity:0;scale:.75;rotate:y -22deg}to{opacity:1;scale:1;rotate:y 0deg}}@keyframes v34close{from{opacity:1;scale:1;rotate:y 0deg}to{opacity:0;scale:.65;rotate:y -30deg}}@media(prefers-reduced-motion:reduce){.v34-reader{animation:none!important}}
+</style>
+<style id="owo-v35">.v34-library .owo-avatar-brain-header{position:relative!important;top:auto!important;left:auto!important;right:auto!important;background:var(--owo-color-bg-app)!important;color:var(--owo-color-text-primary)!important;padding-bottom:0!important}.v34-library .owo-avatar-brain-header button,.v34-library .v29-brain-title{color:var(--owo-color-text-primary)!important}.v34-library .owo-avatar-brain-content img[alt="鸥我人生图书馆"]{object-fit:contain!important}.v34-library .owo-avatar-brain-content div:has(>img[alt="鸥我人生图书馆"]){aspect-ratio:3168/1408!important}.v35-book-layer{position:absolute;inset:0;z-index:1000}.v35-reader-only> :not(.v34-reader){display:none!important}.v35-deadline-row{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;border:0;background:transparent;color:inherit;font-size:14px;text-align:left;padding:0;cursor:pointer}.v35-deadline-row>span:last-child{display:flex;align-items:center;gap:5px;color:var(--owo-color-text-secondary);font-size:13px}.v35-deadline-label{font-size:12px;color:var(--owo-color-text-secondary);margin-top:6px}.v35-calendar-overlay{position:absolute;inset:0;z-index:1200;background:rgba(0,0,0,.38);display:flex;align-items:flex-end}.v35-calendar{width:100%;box-sizing:border-box;border-radius:22px 22px 0 0;padding:10px 20px calc(18px + env(safe-area-inset-bottom,0px));max-height:90%;overflow:auto}.v35-handle{width:30px;height:4px;border-radius:4px;background:currentColor;opacity:.2;margin:0 auto 12px}.v35-calendar header,.v35-month{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}.v35-calendar button,.v35-calendar select{font:inherit;color:inherit;background:transparent;border:0;cursor:pointer;min-height:36px}.v35-calendar button:disabled{opacity:.28;cursor:default}.v35-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}.v35-days small{opacity:.6;padding:8px 0}.v35-days button{aspect-ratio:1;border-radius:50%;min-height:0}.v35-days button[aria-pressed=true]{background:#9F97EB;color:white}.v35-unlimited{display:block;width:100%;margin-top:12px;color:#9F97EB!important}.v35-calendar select{max-width:100px}</style>
+<style id="owo-v36">
+.owo-profile-home.has-cover .owo-profile-top{overflow:visible!important;z-index:0;padding-bottom:24px!important;margin-bottom:-24px!important}.owo-profile-home.has-cover .owo-profile-notes{position:relative;z-index:1;background:var(--owo-profile-notes)!important;box-shadow:none!important;border:0!important}.owo-profile-home.has-cover .owo-profile-cover-art{bottom:0!important}.owo-profile-home.has-cover .owo-profile-cover-art.has-image::after{background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.12) 20%,rgba(0,0,0,.35) 45%,rgba(0,0,0,.65) 70%,rgba(0,0,0,.9) 92%,#111 100%)!important}
+.v35-calendar{padding:8px 16px calc(12px + env(safe-area-inset-bottom,0px))!important;border-radius:20px 20px 0 0!important}.v35-month{min-height:38px!important;gap:4px!important}.v35-month button{color:#9F97EB!important;width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;padding:0}.v35-month select{font-size:14px!important;max-width:95px;appearance:none;-webkit-appearance:none;background-image:none!important;text-align:center;text-align-last:center;padding:0 8px;min-height:44px}.v35-days{gap:1px!important}.v35-days button{height:42px!important;aspect-ratio:auto!important;min-height:0!important;font-size:14px!important}.v35-days small{padding:5px 0!important}.v35-unlimited{margin-top:4px!important}.v23-meta{flex-wrap:wrap}
+ .v36-image-group{position:relative;width:calc(100% - 60px);max-width:calc(100% - 60px);min-width:0;display:flex;flex-direction:column;align-items:flex-end;gap:8px}.v36-image-first{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:8px;width:100%;min-width:0}.v36-image-toggle{border:0;background:none;color:var(--owo-color-text-secondary);font-size:12px;white-space:nowrap;padding:8px 2px;cursor:pointer;flex:none}.v36-image-first>.v36-image-toggle{margin-right:auto}.v36-image-stack,.v36-image-flat{position:relative;flex:0 1 auto;min-width:0;max-width:calc(100% - 55px);display:flex;justify-content:flex-end}.v36-image-stack{padding:0 10px;isolation:isolate;box-sizing:border-box}.v36-image-stack>.owo-chat-image-message,.v36-image-flat>.owo-chat-image-message,.v36-image-expanded>.owo-chat-image-message{max-width:100%;width:fit-content;min-width:0}.v36-image-group .owo-chat-image-tile{max-width:100%;width:fit-content;margin-left:auto}.v36-image-group .owo-chat-image-tile img{max-width:100%;max-height:280px;width:auto;height:auto}.v36-stack-back{position:absolute;top:5%;height:90%;width:calc(100% - 20px);object-fit:cover;border-radius:10px;z-index:-1}.v36-stack-0{left:0;transform:rotate(-1deg)}.v36-stack-1{right:0;transform:rotate(1deg)}.v36-image-expanded{position:relative;display:flex;justify-content:flex-end;width:100%;animation:v36-unfold .28s ease both}.v36-repeat-avatar{position:absolute;left:calc(100% + 8px);top:0}.v36-image-end{align-self:flex-end}@keyframes v36-unfold{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</body>
 </html>
